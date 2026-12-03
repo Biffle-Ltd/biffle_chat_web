@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Coins, Heart, Shield, UserRound, Users } from "lucide-react";
+import { Coins, Download, Heart, Shield, Users } from "lucide-react";
 import { apiUri } from "../utility/constants";
 import { CountUp } from "./ui/externalcomponents";
 import {
@@ -71,8 +71,8 @@ function LiveTiles({ stats }: { stats: PlatformStats }) {
       <Tile
         well="bg-gradient-to-br from-yellow-400/20 to-yellow-500/10"
         icon={<Users className={`${iconClassName} text-yellow-300 mx-auto mb-3`} />}
-        value={formatCompactPlus(stats.creators)}
-        label="Creators"
+        value={formatCompactPlus(stats.creators, "K")}
+        label="Creators onboarded"
         labelClassName="text-yellow-100"
       />
       <Tile
@@ -91,9 +91,9 @@ function LiveTiles({ stats }: { stats: PlatformStats }) {
       />
       <Tile
         well="bg-gradient-to-br from-blue-400/20 to-blue-500/10"
-        icon={<UserRound className={`${iconClassName} text-blue-300 mx-auto mb-3`} />}
+        icon={<Download className={`${iconClassName} text-blue-300 mx-auto mb-3`} />}
         value={formatCompactPlus(stats.users)}
-        label="Users"
+        label="Downloads"
         labelClassName="text-blue-100"
       />
     </div>
@@ -130,7 +130,7 @@ function LoadingTiles() {
       <LoadingTile
         well="bg-gradient-to-br from-yellow-400/20 to-yellow-500/10"
         icon={<Users className={`${iconClassName} text-yellow-300 mx-auto mb-3`} />}
-        label="Creators"
+        label="Creators onboarded"
         labelClassName="text-yellow-100"
       />
       <LoadingTile
@@ -142,13 +142,13 @@ function LoadingTiles() {
       <LoadingTile
         well="bg-gradient-to-br from-green-400/20 to-green-500/10"
         icon={<Coins className={`${iconClassName} text-green-300 mx-auto mb-3`} />}
-        label="Earned"
+        label="Earned by creators"
         labelClassName="text-green-100"
       />
       <LoadingTile
         well="bg-gradient-to-br from-blue-400/20 to-blue-500/10"
-        icon={<UserRound className={`${iconClassName} text-blue-300 mx-auto mb-3`} />}
-        label="Users"
+        icon={<Download className={`${iconClassName} text-blue-300 mx-auto mb-3`} />}
+        label="Downloads"
         labelClassName="text-blue-100"
       />
     </div>

@@ -100,10 +100,10 @@ function trimTenths(value: number): string {
 }
 
 /** 1872 → 1.8k, 550851 → 550k. Floors, so the plus suffix never overstates. */
-function compactCount(abs: number): string {
+function compactCount(abs: number, kilo: "k" | "K" = "k"): string {
   if (abs < 1000) return String(abs);
-  if (abs < 10_000) return `${trimTenths(Math.floor(abs / 100) / 10)}k`;
-  if (abs < 1_000_000) return `${Math.floor(abs / 1000)}k`;
+  if (abs < 10_000) return `${trimTenths(Math.floor(abs / 100) / 10)}${kilo}`;
+  if (abs < 1_000_000) return `${Math.floor(abs / 1000)}${kilo}`;
   if (abs < 10_000_000) return `${trimTenths(Math.floor(abs / 100_000) / 10)}M`;
   return `${Math.floor(abs / 1_000_000)}M`;
 }
@@ -116,11 +116,11 @@ function compactRupees(abs: number): string {
   return `${Math.floor(abs / 10_000_000)}Cr`;
 }
 
-export function formatCompactPlus(value: number): string {
+export function formatCompactPlus(value: number, kilo: "k" | "K" = "k"): string {
   if (!Number.isSafeInteger(value)) return "";
   if (value === 0) return "0";
   const sign = value < 0 ? "-" : "";
-  return `${sign}${compactCount(Math.abs(value))}+`;
+  return `${sign}${compactCount(Math.abs(value), kilo)}+`;
 }
 
 export function formatCompactRupees(value: number): string {

@@ -88,6 +88,7 @@ describe("formatting", () => {
 
   it("shortens the live totals without rounding up", () => {
     expect(formatCompactPlus(1872)).toBe("1.8k+");
+    expect(formatCompactPlus(1872, "K")).toBe("1.8K+");
     expect(formatCompactPlus(550851)).toBe("550k+");
     expect(formatCompactPlus(887861)).toBe("887k+");
     expect(formatCompactPlus(1000)).toBe("1k+");
