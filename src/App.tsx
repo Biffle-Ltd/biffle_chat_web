@@ -27,6 +27,7 @@ import ContactUs from "./components/ContactUs";
 import ProductsServices from "./components/ProductAndServices";
 import PricingPage from "./components/Pricing";
 import FBRedirect from "./components/FBRedirect";
+import DocumentMeta from "./components/DocumentMeta";
 import LoadingScreen from "./components/creator-verification/LoadingScreen";
 import {
   clearLinkrunnerUser,
@@ -199,6 +200,7 @@ function AppContent() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <DocumentMeta />
       {showHeaderFooter && (
         <Header
           currentPage={location.pathname}

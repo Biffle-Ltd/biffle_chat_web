@@ -12,8 +12,8 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { apiUri } from "../utility/constants";
-import { CountUp } from './ui/externalcomponents';
 import playstoreImg from "../assets/playstore.png";
+import HeroPlatformStats from "./HeroPlatformStats";
 
 interface User {
   id: string;
@@ -196,50 +196,7 @@ export default function LandingPage({ onNavigate, user }: LandingPageProps) {
               </div>
             </div>
 
-            {/* Right Stats Card */}
-            <div className="relative hidden lg:block">
-              {/* Decorative Elements */}
-              <div className="absolute -top-6 -right-6 w-72 h-72 bg-yellow-400/20 rounded-full blur-2xl"></div>
-              <div className="absolute -bottom-6 -left-6 w-64 h-64 bg-pink-400/20 rounded-full blur-2xl"></div>
-              
-              <div className="relative bg-white/10 backdrop-blur-md rounded-3xl p-8 shadow-2xl border border-white/20">
-                <div className="text-center mb-6">
-                  <h3 className="text-2xl font-bold text-white mb-2">Live Platform Stats</h3>
-                  <p className="text-purple-200 text-sm">Real-time metrics</p>
-                </div>
-                
-                <div className="grid grid-cols-2 gap-6">
-                  <div className="bg-gradient-to-br from-yellow-400/20 to-yellow-500/10 rounded-2xl p-6 text-center transform hover:scale-105 transition-transform duration-300">
-                    <Users className="h-10 w-10 text-yellow-300 mx-auto mb-3" />
-                    <p className="text-3xl font-bold text-white mb-1">
-                      <CountUp from={0} to={100} duration={2} className="inline" />+
-                    </p>
-                    <p className="text-yellow-100 text-sm">Creators</p>
-                  </div>
-                  <div className="bg-gradient-to-br from-pink-400/20 to-pink-500/10 rounded-2xl p-6 text-center transform hover:scale-105 transition-transform duration-300">
-                    <Heart className="h-10 w-10 text-pink-300 mx-auto mb-3" />
-                    <p className="text-3xl font-bold text-white mb-1">
-                      <CountUp from={0} to={10} duration={2} className="inline" />K+
-                    </p>
-                    <p className="text-pink-100 text-sm">Connections</p>
-                  </div>
-                  <div className="bg-gradient-to-br from-green-400/20 to-green-500/10 rounded-2xl p-6 text-center transform hover:scale-105 transition-transform duration-300">
-                    <Coins className="h-10 w-10 text-green-300 mx-auto mb-3" />
-                    <p className="text-3xl font-bold text-white mb-1">
-                      ₹<CountUp from={0} to={5} duration={2} className="inline" />L+
-                    </p>
-                    <p className="text-green-100 text-sm">Earned</p>
-                  </div>
-                  <div className="bg-gradient-to-br from-blue-400/20 to-blue-500/10 rounded-2xl p-6 text-center transform hover:scale-105 transition-transform duration-300">
-                    <Shield className="h-10 w-10 text-blue-300 mx-auto mb-3" />
-                    <p className="text-3xl font-bold text-white mb-1">
-                      <CountUp from={0} to={100} duration={2} className="inline" />%
-                    </p>
-                    <p className="text-blue-100 text-sm">Secure</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <HeroPlatformStats />
           </div>
 
           {/* Download CTA (merged into hero) */}

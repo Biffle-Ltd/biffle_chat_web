@@ -1,6 +1,6 @@
 import React from "react";
 import { CheckCircle } from "lucide-react";
-import logo from "../assets/logo.png";
+import BiffleLogo from "./BiffleLogo";
 
 interface FooterProps {
   onNavigate?: (page: string) => void;
@@ -13,13 +13,14 @@ export default function Footer({ onNavigate }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div>
-            <div
-              className="flex items-center space-x-2 mb-4 cursor-pointer"
+            <button
+              type="button"
               onClick={() => onNavigate?.("home")}
+              aria-label="Biffle home"
+              className="mb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
             >
-              <img src={logo} alt="Biffle Logo" className="h-8 md:w-8" />
-              <span className="text-2xl font-bold">BIFFLE</span>
-            </div>
+              <BiffleLogo className="size-12" />
+            </button>
             <p className="text-gray-400 text-sm leading-relaxed">
               Biffle.ai connects you with verified experts through premium
               short-form content in a safe, compliant, and engaging digital

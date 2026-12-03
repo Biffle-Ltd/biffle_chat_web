@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import biffleLogo from '../assets/biffleLogoPur.png';
+import BiffleLogo from './BiffleLogo';
 
 interface HeaderProps {
   currentPage?: string;
@@ -21,28 +21,28 @@ export default function Header({ currentPage = 'home', onNavigate, user, onLogou
     <header className="bg-white/95 backdrop-blur-sm shadow-sm sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <div 
-            className="flex items-center space-x-2 cursor-pointer"
+          <button
+            type="button"
             onClick={() => handleNavigation('home')}
+            aria-label="Biffle home"
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2"
           >
-            <div className="relative">
-              
-            </div>
-            <img src={biffleLogo} alt="Biffle Logo" className="h-8 md:w-[8rem]" />
-          </div>
+            <BiffleLogo />
+          </button>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
             <button 
               onClick={() => handleNavigation('home')}
-              className={`transition-colors ${currentPage === 'home' ? 'text-purple-600 font-medium' : 'text-gray-600 hover:text-purple-600'}`}
+              aria-current={currentPage === 'home' || currentPage === '/' ? 'page' : undefined}
+              className={`transition-colors ${currentPage === 'home' || currentPage === '/' ? 'text-purple-600 font-medium' : 'text-gray-600 hover:text-purple-600'}`}
             >
               Home
             </button>
             <button 
               onClick={() => handleNavigation('creators')}
-              className={`transition-colors ${currentPage === 'creators' ? 'text-purple-600 font-medium' : 'text-gray-600 hover:text-purple-600'}`}
+              aria-current={currentPage === 'creators' || currentPage === '/creators' ? 'page' : undefined}
+              className={`transition-colors ${currentPage === 'creators' || currentPage === '/creators' ? 'text-purple-600 font-medium' : 'text-gray-600 hover:text-purple-600'}`}
             >
               Creators
             </button>
