@@ -11,6 +11,8 @@ import {
   Star,
   Zap
 } from 'lucide-react';
+import { usePlatformStats } from '../hooks/usePlatformStats';
+import { formatCompactPlus, formatCompactRupees } from '../services/platformStats';
 import { CountUp } from './ui/externalcomponents';
 
 interface CreatorLandingProps {
@@ -18,6 +20,13 @@ interface CreatorLandingProps {
 }
 
 export default function CreatorLanding({ onNavigate }: CreatorLandingProps) {
+  const { snapshot, settled } = usePlatformStats();
+  const earnings = snapshot ? formatCompactRupees(snapshot.payouts) : "";
+  const activeCreators =
+    snapshot && snapshot.activeCreators !== null
+      ? formatCompactPlus(snapshot.activeCreators, "K")
+      : "";
+
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -51,24 +60,46 @@ export default function CreatorLanding({ onNavigate }: CreatorLandingProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="text-center">
-              <CountUp
-                from={0}
-                to={100}
-                suffix="+"
-                duration={2}
-                className="text-3xl lg:text-4xl font-bold text-purple-600 mb-2"
-              />
+              {activeCreators ? (
+                <div className="text-3xl lg:text-4xl font-bold text-purple-600 mb-2 tabular-nums">
+                  {activeCreators}
+                </div>
+              ) : settled ? (
+                <CountUp
+                  from={0}
+                  to={100}
+                  suffix="+"
+                  duration={2}
+                  className="text-3xl lg:text-4xl font-bold text-purple-600 mb-2"
+                />
+              ) : (
+                <div
+                  className="mx-auto mb-2 h-9 w-24 rounded-md bg-purple-100 animate-pulse lg:h-10"
+                  aria-hidden="true"
+                />
+              )}
               <div className="text-gray-600">Active Creators</div>
             </div>
             <div className="text-center">
-              <CountUp
-                from={0}
-                to={5}
-                prefix="₹"
-                suffix="L+"
-                duration={2.5}
-                className="text-3xl lg:text-4xl font-bold text-purple-600 mb-2"
-              />
+              {earnings ? (
+                <div className="text-3xl lg:text-4xl font-bold text-purple-600 mb-2 tabular-nums">
+                  {earnings}
+                </div>
+              ) : settled ? (
+                <CountUp
+                  from={0}
+                  to={5}
+                  prefix="₹"
+                  suffix="L+"
+                  duration={2.5}
+                  className="text-3xl lg:text-4xl font-bold text-purple-600 mb-2"
+                />
+              ) : (
+                <div
+                  className="mx-auto mb-2 h-9 w-28 rounded-md bg-purple-100 animate-pulse lg:h-10"
+                  aria-hidden="true"
+                />
+              )}
               <div className="text-gray-600">Total Earnings</div>
             </div>
             <div className="text-center">

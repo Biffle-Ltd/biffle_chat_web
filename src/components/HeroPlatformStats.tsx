@@ -1,9 +1,7 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { Coins, Download, Heart, Shield, Users } from "lucide-react";
-import { apiUri } from "../utility/constants";
 import { CountUp } from "./ui/externalcomponents";
 import {
-  fetchPlatformStats,
   formatAsOfCaption,
   formatCompactPlus,
   formatCompactRupees,
@@ -15,23 +13,13 @@ const numberClassName =
 
 const iconClassName = "h-8 w-8 sm:h-10 sm:w-10";
 
-export default function HeroPlatformStats() {
-  const [snapshot, setSnapshot] = useState<PlatformStats | null>(null);
-  const [settled, setSettled] = useState(false);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    let cancelled = false;
-    fetchPlatformStats(apiUri, controller.signal).then((stats) => {
-      if (cancelled) return;
-      setSnapshot(stats);
-      setSettled(true);
-    });
-    return () => {
-      cancelled = true;
-      controller.abort();
-    };
-  }, []);
+export default function HeroPlatformStats({
+  snapshot,
+  settled,
+}: {
+  snapshot: PlatformStats | null;
+  settled: boolean;
+}) {
 
   const caption = snapshot
     ? formatAsOfCaption(snapshot.asOf)

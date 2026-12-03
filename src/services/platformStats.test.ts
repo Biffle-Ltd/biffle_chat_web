@@ -6,6 +6,7 @@ import {
   formatCompactRupees,
   formatIndianCount,
   formatIndianRupees,
+  formatLanguageLine,
   parsePlatformStats,
 } from "./platformStats";
 
@@ -26,6 +27,49 @@ describe("parsePlatformStats", () => {
       connections: 550851,
       payouts: 3380400,
       users: 887861,
+      activeCreators: null,
+      activeLanguageCount: null,
+      activeLanguages: [],
+    });
+  });
+
+  it("reads active creators and the languages they speak", () => {
+    expect(
+      parsePlatformStats({
+        ...snapshot,
+        activeCreators: 15,
+        activeLanguageCount: 2,
+        activeLanguages: [
+          { code: "hi", name: "Hindi" },
+          { code: "en", name: " English " },
+          { code: "en", name: "English" },
+          { code: "", name: "Blank" },
+          "Tamil",
+        ],
+      })
+    ).toMatchObject({
+      activeCreators: 15,
+      activeLanguageCount: 2,
+      activeLanguages: [
+        { code: "hi", name: "Hindi" },
+        { code: "en", name: "English" },
+      ],
+    });
+  });
+
+  it("keeps the card when the newer fields are null", () => {
+    expect(
+      parsePlatformStats({
+        ...snapshot,
+        activeCreators: null,
+        activeLanguageCount: null,
+        activeLanguages: null,
+      })
+    ).toMatchObject({
+      creators: 45,
+      activeCreators: null,
+      activeLanguageCount: null,
+      activeLanguages: [],
     });
   });
 
@@ -102,6 +146,34 @@ describe("formatting", () => {
     expect(formatCompactRupees(0)).toBe("₹0");
   });
 
+  it("writes a quiet language line and stays silent when there are none", () => {
+    expect(
+      formatLanguageLine(
+        [
+          { code: "hi", name: "Hindi" },
+          { code: "en", name: "English" },
+        ],
+        2
+      )
+    ).toBe("Spoken in Hindi · English");
+    expect(formatLanguageLine([{ code: "hi", name: "Hindi" }], 1)).toBe(
+      "Spoken in Hindi"
+    );
+    expect(formatLanguageLine([], 12)).toBe("Spoken in 12 languages");
+    expect(
+      formatLanguageLine(
+        [
+          { code: "hi", name: "Hindi" },
+          { code: "en", name: "English" },
+          { code: "ta", name: "Tamil" },
+        ],
+        12
+      )
+    ).toBe("Spoken in Hindi · English · Tamil and 9 more");
+    expect(formatLanguageLine([], 0)).toBe("");
+    expect(formatLanguageLine([], null)).toBe("");
+  });
+
   it("writes the as-of caption without a timezone", () => {
     expect(formatAsOfCaption("2026-12-02")).toBe("As of 2 Dec 2026");
     expect(formatAsOfCaption("2026-12-02")).not.toContain("Kolkata");
@@ -127,6 +199,9 @@ describe("fetchPlatformStats", () => {
       connections: 550851,
       payouts: 3380400,
       users: 887861,
+      activeCreators: null,
+      activeLanguageCount: null,
+      activeLanguages: [],
     });
 
     expect(fetchMock).toHaveBeenCalledTimes(1);

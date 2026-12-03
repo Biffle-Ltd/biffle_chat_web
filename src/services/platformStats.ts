@@ -1,9 +1,18 @@
+export type PlatformLanguage = {
+  code: string;
+  name: string;
+};
+
 export type PlatformStats = {
   asOf: string;
   creators: number;
   connections: number;
   payouts: number;
   users: number;
+  /** Null when the snapshot predates this field or the value is unusable. */
+  activeCreators: number | null;
+  activeLanguageCount: number | null;
+  activeLanguages: PlatformLanguage[];
 };
 
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -42,7 +51,31 @@ function isCalendarDate(value: string): boolean {
   );
 }
 
-/** Accept a complete snapshot. Anything incomplete is unusable for the card. */
+function optionalCount(value: unknown): number | null {
+  if (value === undefined || value === null) return null;
+  return isStatInteger(value) && value >= 0 ? value : null;
+}
+
+function parseLanguages(value: unknown): PlatformLanguage[] {
+  if (!Array.isArray(value)) return [];
+  const languages: PlatformLanguage[] = [];
+  const seen = new Set<string>();
+  for (const item of value) {
+    if (item === null || typeof item !== "object") continue;
+    const record = item as Record<string, unknown>;
+    if (typeof record.code !== "string" || typeof record.name !== "string") continue;
+    const code = record.code.trim();
+    const name = record.name.trim();
+    if (!code || !name || code.length > 16 || name.length > 40) continue;
+    const key = code.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    languages.push({ code, name });
+  }
+  return languages;
+}
+
+/** Accept a complete snapshot. The original four totals are required; the newer fields are not. */
 export function parsePlatformStats(body: unknown): PlatformStats | null {
   if (body === null || typeof body !== "object") return null;
   const record = body as Record<string, unknown>;
@@ -64,7 +97,28 @@ export function parsePlatformStats(body: unknown): PlatformStats | null {
     connections,
     payouts,
     users,
+    activeCreators: optionalCount(record.activeCreators),
+    activeLanguageCount: optionalCount(record.activeLanguageCount),
+    activeLanguages: parseLanguages(record.activeLanguages),
   };
+}
+
+/** "Spoken in Hindi · English" — empty when there is nothing to say. */
+export function formatLanguageLine(
+  languages: PlatformLanguage[],
+  count: number | null
+): string {
+  const names = languages.map((language) => language.name);
+  const total = count !== null && count > names.length ? count : names.length;
+  if (total <= 0) return "";
+  if (names.length === 0) {
+    return `Spoken in ${total} ${total === 1 ? "language" : "languages"}`;
+  }
+  const shown = names.slice(0, 8);
+  const hidden = total - shown.length;
+  const list = shown.join(" · ");
+  if (hidden > 0) return `Spoken in ${list} and ${hidden} more`;
+  return names.length === 1 ? `Spoken in ${names[0]}` : `Spoken in ${list}`;
 }
 
 /** "2026-12-02" → "As of 2 Dec 2026". The timezone field is never rendered. */

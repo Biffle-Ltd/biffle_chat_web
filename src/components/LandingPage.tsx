@@ -14,6 +14,8 @@ import {
 import { apiUri } from "../utility/constants";
 import playstoreImg from "../assets/playstore.png";
 import HeroPlatformStats from "./HeroPlatformStats";
+import { usePlatformStats } from "../hooks/usePlatformStats";
+import { formatLanguageLine } from "../services/platformStats";
 
 interface User {
   id: string;
@@ -31,6 +33,11 @@ interface LandingPageProps {
 }
 
 export default function LandingPage({ onNavigate, user }: LandingPageProps) {
+  const { snapshot, settled } = usePlatformStats();
+  const languageLine = snapshot
+    ? formatLanguageLine(snapshot.activeLanguages, snapshot.activeLanguageCount)
+    : "";
+
   // Default IDs provided
   const defaultCoinPackIds = {
     starter_packs: ["starter_pack_15"],
@@ -161,6 +168,12 @@ export default function LandingPage({ onNavigate, user }: LandingPageProps) {
                 Showcase your talent. Connect with <span className="text-pink-300 font-semibold">real fans</span>. 
                 Earn with <span className="text-yellow-300 font-semibold">Biffle coins</span>.
               </p>
+
+              {languageLine ? (
+                <p className="text-sm text-purple-100/75 leading-relaxed max-w-xl">
+                  {languageLine}
+                </p>
+              ) : null}
               
               {/* Feature Pills */}
               <div className="flex flex-wrap gap-3">
@@ -196,7 +209,7 @@ export default function LandingPage({ onNavigate, user }: LandingPageProps) {
               </div>
             </div>
 
-            <HeroPlatformStats />
+            <HeroPlatformStats snapshot={snapshot} settled={settled} />
           </div>
 
           {/* Download CTA (merged into hero) */}
