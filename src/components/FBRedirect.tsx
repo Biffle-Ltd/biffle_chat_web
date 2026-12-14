@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { apiUri } from "../utility/constants";
+import { fbRedirectQuery } from "../utility/fbRedirectQuery";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=ai.biffle";
 
 const FBRedirect: React.FC = () => {
@@ -22,8 +23,8 @@ const FBRedirect: React.FC = () => {
       return;
     }
 
-    // Call backend API with fbclid
-    const apiUrl = `${apiUri}/api/v1/attribution/redirect/fb_redirect/?fbclid=${encodeURIComponent(fbclid)}`;
+    // Call backend API with fbclid and the ad's campaign parameters
+    const apiUrl = `${apiUri}/api/v1/attribution/redirect/fb_redirect/?${fbRedirectQuery(urlParams, fbclid)}`;
     console.log("[FBRedirect] Calling API:", apiUrl);
 
     fetch(apiUrl)
