@@ -1,4 +1,5 @@
 import React from "react";
+import ChildSafetyNotice from "./ChildSafetyNotice";
 
 // Extended data structure for multi-level sections and subsections
 type Subsection = {
@@ -30,8 +31,16 @@ const termsSections: Section[] = [
           `Our Platform helps you connect with experts from different cultural references, age groups or gender with varied skills and expertise. You may want to create new friends or seeks some expert guidance on specific issue, Biffle expert creators are available to respond to your queries or requests. You may be charged for dedicated interaction with the creators depending on the skills and expertise of the creators you approach on the platform. ("Service/Services").`,
           `You may use our Services only if you are capable of forming a binding agreement with us and are legally permitted to use our Services. If you are accepting these Terms on behalf of a company or any legal persons, then you represent and warrant that you have the authority to bind such an entity to these Terms and effectively "you" and "your" shall refer to the company.`,
           `Please ensure that you are allowed to use our services under the law.`,
+          `Biffle is an 18+ platform. You may use Biffle only if you are 18 or older. A minor is anyone under 18.`,
         ],
       },
+    ],
+  },
+  {
+    title: "Child Safety Standards",
+    paragraphs: [
+      `Biffle, operated by Sofnics Tech Labs Pvt. Ltd. (Sofnics Tech Labs), has zero tolerance for Child Sexual Abuse and Exploitation (CSAE) and Child Sexual Abuse Material (CSAM). Users must not create, upload, share, request, store, or promote sexual content involving minors, any sexual depiction of a minor, grooming, sexual conversations or sexual role-play involving minors, or AI-generated or fictional sexual content involving minors.`,
+      `Violations lead to content removal and account suspension. Confirmed CSAM is reported to the relevant authorities, including India's cybercrime process where required. Users can report concerns in the Biffle app, and by email at safety@biffle.ai or grievance@biffle.ai. Read the full Child Safety Standards at /child-safety.`,
     ],
   },
   {
@@ -464,6 +473,7 @@ const TermsPage: React.FC = () => {
         <h1 className="text-4xl font-bold text-gray-800 mb-8 text-center">
           Terms of Use
         </h1>
+        <ChildSafetyNotice />
         <div className="bg-white rounded-lg shadow-lg p-6">
           {termsSections.map((section, idx) => (
             <div key={idx} className="mb-8">

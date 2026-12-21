@@ -22,6 +22,7 @@ import GuidelinesPage from "./components/GuidelinesPage";
 import PrivacyPage from "./components/PrivacyPage";
 import SafetyPage from "./components/SafetyPage";
 import TermsPage from "./components/TermsPage";
+import ChildSafetyPage from "./components/ChildSafetyPage";
 import RefundPolicyPage from "./components/RefundPolicyPage";
 import ContactUs from "./components/ContactUs";
 import ProductsServices from "./components/ProductAndServices";
@@ -137,6 +138,8 @@ function AppContent() {
         ? "/refund"
         : page === "safety"
         ? "/safety"
+        : page === "child-safety"
+        ? "/child-safety"
         : page === "support"
         ? "/support"
         : page === "products"
@@ -278,6 +281,11 @@ function AppContent() {
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/refund" element={<RefundPolicyPage />} />
           <Route path="/safety" element={<SafetyPage />} />
+          <Route path="/child-safety" element={<ChildSafetyPage />} />
+          <Route
+            path="/legal/child-safety"
+            element={<Navigate to="/child-safety" replace />}
+          />
           <Route path="/support" element={<ContactUs />} />
           <Route path="/products" element={<ProductsServices />} />
           <Route path="/pricing" element={<PricingPage />} />

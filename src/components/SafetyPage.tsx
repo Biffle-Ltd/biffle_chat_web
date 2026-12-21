@@ -14,6 +14,7 @@ import {
   Star
 } from 'lucide-react';
 import safetyData from '../constants/safety.json';
+import ChildSafetyNotice from './ChildSafetyNotice';
 
 const SafetyPage: React.FC = () => {
   const safetyFeatures = [
@@ -84,6 +85,12 @@ const SafetyPage: React.FC = () => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-white pt-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ChildSafetyNotice />
         </div>
       </section>
 

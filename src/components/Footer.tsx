@@ -139,6 +139,14 @@ export default function Footer({ onNavigate }: FooterProps) {
                   Refund Policy
                 </button>
               </li>
+              <li>
+                <button
+                  onClick={() => onNavigate?.("child-safety")}
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  Child Safety Standards
+                </button>
+              </li>
             </ul>
             <div className="flex flex-col space-y-2">
               <div className="flex items-center space-x-2">

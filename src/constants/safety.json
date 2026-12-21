@@ -1,10 +1,44 @@
 {
-  "lastUpdated": "Aug 5, 2025",
+  "lastUpdated": "December 21, 2026",
   "sections": {
     "introduction": {
       "title": "Safety & Compliance at Biffle",
       "content": [
         "At Biffle, user safety is our top priority. We maintain strict compliance with industry standards and implement comprehensive moderation policies to ensure a safe environment for all users. Our commitment to safety extends across every aspect of our platform, from content moderation to user interactions."
+      ]
+    },
+    "childSafety": {
+      "title": "Child Safety Standards",
+      "content": [
+        "Biffle, operated by Sofnics Tech Labs Pvt. Ltd. (Sofnics Tech Labs), prohibits Child Sexual Abuse and Exploitation (CSAE) and Child Sexual Abuse Material (CSAM). Biffle is an 18+ platform. A minor is anyone under 18."
+      ],
+      "subsections": [
+        {
+          "title": "CSAE and CSAM are prohibited",
+          "content": [
+            "Sexual content involving minors is prohibited",
+            "Any sexual depiction of a minor is prohibited",
+            "Grooming, sexual conversations, or sexual role-play involving minors is prohibited",
+            "Creating, requesting, sharing, or storing CSAM is prohibited",
+            "AI-generated or fictional sexual content involving minors is prohibited"
+          ]
+        },
+        {
+          "title": "Enforcement",
+          "content": [
+            "Violations lead to content removal and account suspension",
+            "Confirmed CSAM is reported to the relevant authorities, including India's cybercrime process where required",
+            "Biffle cooperates with law enforcement on child safety investigations"
+          ]
+        },
+        {
+          "title": "How to report",
+          "content": [
+            "Report concerns in the Biffle app",
+            "Email safety@biffle.ai or grievance@biffle.ai",
+            "Read the full Child Safety Standards at /child-safety"
+          ]
+        }
       ]
     },
     "safetyMeasures": {

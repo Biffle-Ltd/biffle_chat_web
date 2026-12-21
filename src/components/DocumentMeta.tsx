@@ -12,6 +12,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/terms": "Terms of Use — Biffle",
   "/refund": "Refund Policy — Biffle",
   "/safety": "Safety & Compliance — Biffle",
+  "/child-safety": "Child Safety Standards — Biffle",
   "/support": "Contact Us — Biffle",
   "/products": "Product and Services — Biffle",
   "/pricing": "Plans & Pricing — Biffle",
