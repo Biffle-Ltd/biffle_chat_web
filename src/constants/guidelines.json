@@ -1,11 +1,19 @@
 {
-    "lastUpdated": "Aug 5, 2025",
+    "lastUpdated": "December 21, 2026",
     "sections": {
       "introduction": {
         "title": "Introduction",
         "content": [
           "Welcome to Biffle.ai! These Community Guidelines (\"Guidelines\") outline the standards for respectful and responsible engagement on our platform. They are designed to ensure a safe, inclusive, and enjoyable experience for all users. These Guidelines should be read alongside our Privacy Policy and Terms of Use, collectively referred to as the Platform Policies. Any capitalized terms not defined here carry the same meaning as in the Terms of Use.",
           "By using Biffle.ai, you agree to follow these Guidelines. We reserve the right to update them periodically, and your continued use of the platform signifies your acceptance of any changes."
+        ]
+      },
+      "childSafety": {
+        "title": "Child safety: CSAE and CSAM are prohibited",
+        "content": [
+          "Biffle, operated by Sofnics Tech Labs Pvt. Ltd. (Sofnics Tech Labs), prohibits Child Sexual Abuse and Exploitation (CSAE) and Child Sexual Abuse Material (CSAM). A minor is anyone under 18. Biffle is an 18+ platform.",
+          "Users must not create, upload, share, request, store, or promote sexual content involving minors, any sexual depiction of a minor, grooming, sexual conversations or sexual role-play involving minors, creating, requesting, sharing, or storing CSAM, or AI-generated or fictional sexual content involving minors.",
+          "Violations lead to content removal and account suspension. Confirmed CSAM is reported to the relevant authorities, including India's cybercrime process where required. Report concerns in the Biffle app, or email safety@biffle.ai. The full Child Safety Standards are published at /child-safety."
         ]
       },
       "compliance": {
@@ -97,7 +105,9 @@
           "We strictly prohibit:",
           "Pornographic, sexually explicit, or suggestive material.",
           "Non-consensual sexual content, revenge pornography, or exploitation.",
-          "Content harmful to minors, including child exploitation or abuse."
+          "Child Sexual Abuse and Exploitation (CSAE) and Child Sexual Abuse Material (CSAM), including any sexual content or depiction involving a minor.",
+          "Grooming, sexual conversations, or sexual role-play involving minors.",
+          "AI-generated or fictional sexual content involving minors."
         ]
       },
       "harassment": {

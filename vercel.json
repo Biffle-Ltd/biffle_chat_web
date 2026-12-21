@@ -1,3 +1,14 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/" }]
+  "redirects": [
+    {
+      "source": "/legal/child-safety",
+      "destination": "/child-safety",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    { "source": "/child-safety", "destination": "/child-safety/index.html" },
+    { "source": "/child-safety/", "destination": "/child-safety/index.html" },
+    { "source": "/(.*)", "destination": "/" }
+  ]
 }
