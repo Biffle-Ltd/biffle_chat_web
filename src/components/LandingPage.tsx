@@ -202,22 +202,24 @@ export default function LandingPage({ onNavigate, user }: LandingPageProps) {
             </div>
           </div>
 
-          <div className="relative mx-auto flex w-full max-w-[17.5rem] items-center justify-center sm:max-w-sm lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none">
-            <img
-              src="/images/creator-portrait-1.jpg"
-              alt=""
-              className="absolute left-0 top-4 z-0 h-[4.5rem] w-12 rounded-[1rem] object-cover shadow-2xl ring-2 ring-white/20 sm:top-6 sm:h-32 sm:w-24 lg:top-8 lg:h-40 lg:w-28"
-            />
-            <img
-              src="/images/creator-portrait-3.jpg"
-              alt=""
-              className="absolute right-0 top-12 z-0 h-16 w-12 rounded-[1rem] object-cover shadow-2xl ring-2 ring-white/20 sm:top-16 sm:h-28 sm:w-20 lg:top-20 lg:h-36 lg:w-24"
-            />
-            <img
-              src="/images/phone-home.png"
-              alt="Biffle app preview"
-              className="relative z-10 mx-auto w-[58%] max-w-[168px] drop-shadow-[0_24px_48px_rgba(0,0,0,0.5)] sm:max-w-[250px] lg:w-[72%] lg:max-w-[320px]"
-            />
+          <div className="relative mx-auto flex w-full max-w-[17.5rem] items-center justify-center overflow-visible sm:max-w-sm lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none">
+            <div className="relative">
+              <img
+                src="/images/creator-portrait-1.jpg"
+                alt=""
+                className="absolute right-[calc(100%+0.4rem)] top-5 z-0 h-[4.5rem] w-12 rounded-[1rem] object-cover object-[center_18%] shadow-2xl ring-2 ring-white/20 sm:top-8 sm:h-32 sm:w-24 lg:hidden"
+              />
+              <img
+                src="/images/phone-home.png"
+                alt="Biffle app preview"
+                className="relative z-10 mx-auto w-[168px] drop-shadow-[0_24px_48px_rgba(0,0,0,0.5)] sm:w-[250px] lg:w-[280px] xl:w-[320px]"
+              />
+              <img
+                src="/images/creator-portrait-3.jpg"
+                alt=""
+                className="absolute left-[calc(100%+0.4rem)] top-12 z-0 h-16 w-12 rounded-[1rem] object-cover object-[center_16%] shadow-2xl ring-2 ring-white/20 sm:top-16 sm:h-28 sm:w-20 lg:hidden"
+              />
+            </div>
           </div>
 
           <div className="w-full lg:col-start-1 lg:row-start-2">
