@@ -1,6 +1,9 @@
 import React from "react";
+import LegalDocument, {
+  type LegalSection,
+  type LegalSubsection,
+} from "./LegalDocument";
 
-// Type definitions for the data structure
 interface Subsection {
   title?: string;
   description?: string;
@@ -25,128 +28,137 @@ interface GenericPageProps {
   title?: string;
 }
 
-export const GenericPage: React.FC<GenericPageProps> = ({
-  termsData,
-  title,
-}) => {
+function isLabel(text: string) {
+  return text.endsWith(":");
+}
+
+function isPurposeLine(text: string) {
+  return /^Purpose:\s+\S/.test(text);
+}
+
+function isClosingLine(text: string) {
+  return /!$/.test(text);
+}
+
+export function contentToBlocks(
+  content: string[] | undefined,
+  description?: string,
+): LegalSubsection[] {
+  const blocks: LegalSubsection[] = [];
+  if (description?.trim()) {
+    blocks.push({ paragraphs: [description] });
+  }
+
+  let list: string[] = [];
+  let afterLabel = false;
+
+  const flushList = () => {
+    if (list.length) {
+      blocks.push({ list: [...list] });
+      list = [];
+    }
+  };
+
+  for (const raw of content ?? []) {
+    const text = raw.trim();
+    if (!text) continue;
+
+    if (isLabel(text)) {
+      flushList();
+      blocks.push({ paragraphs: [text] });
+      afterLabel = true;
+      continue;
+    }
+
+    if (isPurposeLine(text)) {
+      flushList();
+      blocks.push({ paragraphs: [text] });
+      afterLabel = false;
+      continue;
+    }
+
+    if (afterLabel && !isClosingLine(text)) {
+      list.push(text);
+      continue;
+    }
+
+    const isShortItem = text.length <= 110 && !/[.!?]"?$/.test(text);
+    if (isShortItem) {
+      list.push(text);
+      afterLabel = false;
+      continue;
+    }
+
+    flushList();
+    blocks.push({ paragraphs: [text] });
+    afterLabel = false;
+  }
+
+  flushList();
+  return blocks;
+}
+
+function withSubtitle(
+  title: string | undefined,
+  blocks: LegalSubsection[],
+): LegalSubsection[] {
+  if (!title) return blocks;
+  if (blocks.length === 0) return [{ subtitle: title }];
+  const [first, ...rest] = blocks;
+  return [{ subtitle: title, ...first }, ...rest];
+}
+
+function objectSubsection(subsection: Subsection): LegalSubsection[] {
+  const blocks = contentToBlocks(subsection.content, subsection.description);
+  if (subsection.subsections?.length) {
+    blocks.push({ list: subsection.subsections });
+  }
+  return withSubtitle(subsection.title, blocks);
+}
+
+export function genericDataToSections(termsData: TermsData): LegalSection[] {
+  const sections: LegalSection[] = [];
+
+  for (const section of Object.values(termsData.sections)) {
+    const numbered = /^\d+\.\s/.test(section.title);
+    if (numbered && sections.length > 0) {
+      const parent = sections[sections.length - 1];
+      parent.subsections = [
+        ...(parent.subsections ?? []),
+        ...withSubtitle(
+          section.title,
+          contentToBlocks(section.content, section.description),
+        ),
+      ];
+      continue;
+    }
+
+    const subsections: LegalSubsection[] = [
+      ...contentToBlocks(section.content, section.description),
+    ];
+    for (const item of section.subsections ?? []) {
+      if (typeof item === "string") {
+        subsections.push({ paragraphs: [item] });
+      } else {
+        subsections.push(...objectSubsection(item));
+      }
+    }
+
+    sections.push({
+      title: section.title,
+      subsections: subsections.length ? subsections : undefined,
+    });
+  }
+
+  return sections;
+}
+
+export const GenericPage: React.FC<GenericPageProps> = ({ termsData }) => {
   return (
-    <div className="max-w-4xl mx-auto px-4">
-      <div className="mt-8 mb-12">
-        <div className="bg-white rounded-lg shadow-lg p-6">
-          {/* Uncomment if you want to display the title */}
-          {/* {title && (
-            <h1 className="text-3xl font-bold text-center text-gray-900 mb-8">
-              {title}
-            </h1>
-          )} */}
-
-          {Object.entries(termsData.sections).map(([sectionKey, section]) => (
-            <div key={sectionKey} className="mb-8">
-              {/* Section Title */}
-              <h2 className="text-lg font-semibold text-gray-900 p-4 bg-gray-100 rounded-lg mb-4 hover:bg-gray-200 transition-colors duration-200">
-                {section.title}
-              </h2>
-
-              <div className="px-4 pb-4">
-                {/* Section Description */}
-                {section?.description && (
-                  <p className="text-gray-600 text-lg mb-4 leading-relaxed">
-                    {section.description}
-                  </p>
-                )}
-
-                {/* Section Content */}
-                {section?.content && (
-                  <ul className="space-y-2">
-                    {section.content.map((paragraph: string, index: number) => (
-                      <li
-                        key={index}
-                        className="text-gray-600 text-lg flex items-start before:content-['•'] before:mr-2 before:text-gray-400"
-                      >
-                        <span>{paragraph}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                {/* Subsections */}
-                {section?.subsections && (
-                  <div className="ml-2">
-                    <ol className="space-y-3 list-decimal list-inside ml-6">
-                      {section.subsections.map(
-                        (paragraph: string | Subsection, index: number) =>
-                          typeof paragraph === "string" ? (
-                            <li
-                              key={index}
-                              className="text-gray-600 text-lg leading-relaxed"
-                            >
-                              {paragraph}
-                            </li>
-                          ) : (
-                            <li key={index} className="mb-4">
-                              {/* Subsection Title */}
-                              <h3 className="text-base font-semibold text-gray-900 p-3 bg-gray-50 rounded-lg mb-3 hover:bg-gray-100 transition-colors duration-200 -ml-6 list-none">
-                                {paragraph?.title}
-                              </h3>
-
-                              <div className="pl-2 -ml-6">
-                                {/* Subsection Description */}
-                                {paragraph?.description && (
-                                  <p className="text-gray-600 text-lg mb-4 leading-relaxed">
-                                    {paragraph.description}
-                                  </p>
-                                )}
-
-                                {/* Nested Subsections */}
-                                {paragraph?.subsections && (
-                                  <ol className="space-y-2 list-decimal list-inside ml-4">
-                                    {paragraph.subsections.map(
-                                      (subItem: string, idx: number) => (
-                                        <li
-                                          key={idx}
-                                          className="text-gray-600 text-lg leading-relaxed"
-                                        >
-                                          {subItem}
-                                        </li>
-                                      )
-                                    )}
-                                  </ol>
-                                )}
-
-                                {/* Subsection Content */}
-                                {paragraph?.content && (
-                                  <ul className="space-y-2">
-                                    {paragraph.content.map(
-                                      (contentItem: string, idx: number) => (
-                                        <li
-                                          key={idx}
-                                          className="text-gray-600 text-lg flex items-start before:content-['•'] before:mr-2 before:text-gray-400"
-                                        >
-                                          <span>{contentItem}</span>
-                                        </li>
-                                      )
-                                    )}
-                                  </ul>
-                                )}
-                              </div>
-                            </li>
-                          )
-                      )}
-                    </ol>
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-
-          {/* Divider and Last Updated */}
-          <hr className="border-gray-200 mt-6 mb-4" />
-          <p className="text-sm text-gray-500 text-center">
-            Last Updated: {termsData.lastUpdated}
-          </p>
-        </div>
-      </div>
-    </div>
+    <LegalDocument
+      sections={genericDataToSections(termsData)}
+      lastUpdated={termsData.lastUpdated}
+    />
   );
 };
 

@@ -1,4 +1,5 @@
-import React from "react";
+import LegalLayout from "./LegalLayout";
+import { Card, CardContent } from "@/components/ui/card";
 
 export const ProductsServices = () => {
   const productsData = {
@@ -10,9 +11,9 @@ export const ProductsServices = () => {
         title: "Content Categories & Offerings",
         subsections: [
           {
-            title: "1. Short Video Content (60-90 sec)",              
+            title: "1. Short Video Content (60-90 sec)",
             subsections: [
-                "Bite-sized, high-impact videos designed for quick consumption:",
+              "Bite-sized, high-impact videos designed for quick consumption:",
               "Expert Insights (Career tips, finance hacks, health advice)",
               "Trending News Recaps (IPL updates, Bollywood gossip, tech trends)",
               "Lifestyle & Travel (Quick travel guides, food trends, fashion tips)",
@@ -23,7 +24,7 @@ export const ProductsServices = () => {
           {
             title: "2. Premium Content Feed (Text, Audio, Video)",
             subsections: [
-                "A daily refreshed feed offering exclusive content for subscribers:",
+              "A daily refreshed feed offering exclusive content for subscribers:",
               "Text Snips (Quick-read articles, fun facts, Q&A with experts)",
               "Audio Bytes (Podcast-style snippets, motivational talks, storytelling)",
               "Interactive Videos (Polls, quizzes, live Q&A replays)",
@@ -32,7 +33,7 @@ export const ProductsServices = () => {
           {
             title: "3. Trending Conversational Categories",
             subsections: [
-                "We cover the most engaging topics that users love:",
+              "We cover the most engaging topics that users love:",
               "Astrology & Horoscopes – Daily predictions, planetary influences",
               "Bollywood & Entertainment – Gossip, movie reviews, celeb interviews",
               "Sports (IPL, Cricket, Football) – Match highlights, expert analysis",
@@ -73,142 +74,57 @@ export const ProductsServices = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4">
-      <div className="mt-8 mb-12">
-        <div className="bg-white rounded-lg shadow-lg p-6">
-          {/* Main Title */}
-          <h1 className="text-3xl font-bold text-center text-gray-900 mb-8">
-            {productsData.title}
-          </h1>
-
-          {/* Main Description */}
-          <p className="text-gray-600 text-lg mb-8 leading-relaxed">
-            {productsData.description}
-          </p>
-
-          {Object.entries(productsData.sections).map(
-            ([sectionKey, section]) => (
-              <div key={sectionKey} className="mb-8">
-                {/* Section Title */}
-                <h2 className="text-lg font-semibold text-gray-900 p-4 bg-gray-100 rounded-lg mb-4 hover:bg-gray-200 transition-colors duration-200">
-                  {section.title}
-                </h2>
-
-                <div className="px-4 pb-4">
-                  {/* Section Description */}
-                  {section?.description && (
-                    <p className="text-gray-600 text-lg mb-4 leading-relaxed">
-                      {section.description}
-                    </p>
-                  )}
-
-                  {/* Section Content */}
-                  {section?.content && (
-                    <ul className="space-y-2">
-                      {section.content.map((paragraph, index) => (
-                        <li
-                          key={index}
-                          className="text-gray-600 text-lg flex items-start before:content-['•'] before:mr-2 before:text-gray-400"
-                        >
-                          <span>{paragraph}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {/* Subsections */}
-                  {section?.subsections && (
-                    <div className="ml-2">
-                      <ol className="space-y-3 list-decimal list-inside ml-6">
-                        {section.subsections.map((paragraph, index) =>
-                          typeof paragraph === "string" ? (
-                            <div
-                              key={index}
-                              className="text-gray-600 text-lg leading-relaxed"
-                            >
-                              {paragraph}
-                            </div>
-                          ) : (
-                            <div key={index} className="mb-4">
-                              {/* Subsection Title */}
-                              <h3 className="text-base font-semibold text-gray-900 p-3 bg-gray-50 rounded-lg mb-3 hover:bg-gray-100 transition-colors duration-200 -ml-6 list-none">
-                                {paragraph?.title}
-                              </h3>
-
-                              <div className="pl-2 -ml-6">
-                                {/* Subsection Description */}
-                                {paragraph?.description && (
-                                  <p className="text-gray-600 text-lg mb-4 leading-relaxed">
-                                    {paragraph.description}
-                                  </p>
-                                )}
-
-                                {/* Nested Subsections */}
-                                {paragraph?.subsections && (
-                                  <ol className="space-y-2 list-decimal list-inside ml-4">
-                                    {paragraph.subsections.map(
-                                      (subItem, idx) => (
-                                        <li
-                                          key={idx}
-                                          className="text-gray-600 text-lg leading-relaxed"
-                                        >
-                                          {subItem}
-                                        </li>
-                                      )
-                                    )}
-                                  </ol>
-                                )}
-
-                                {/* Subsection Content */}
-                                {paragraph?.content && (
-                                  <ul className="space-y-2">
-                                    {paragraph.content.map(
-                                      (contentItem, idx) => (
-                                        <li
-                                          key={idx}
-                                          className="text-gray-600 text-lg flex items-start before:content-['•'] before:mr-2 before:text-gray-400"
-                                        >
-                                          <span>{contentItem}</span>
-                                        </li>
-                                      )
-                                    )}
-                                  </ul>
-                                )}
-                              </div>
-                            </div>
-                          )
-                        )}
-                      </ol>
-                    </div>
-                  )}
-                </div>
-              </div>
-            )
-          )}
-
-          {/* Call to Action Section */}
-          <div className="mb-6 p-6 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg border-l-4 border-blue-400">
-            <p className="text-blue-800 text-xl font-semibold text-center mb-2">
-              {productsData.callToAction}
-            </p>
-            <p className="text-purple-700 text-lg font-medium text-center">
-              {productsData.downloadPrompt}
-            </p>
-          </div>
-
-          {/* Divider and Last Updated */}
-          <hr className="border-gray-200 mt-6 mb-4" />
-          <p className="text-sm text-gray-500 text-center">
-            Last Updated:{" "}
-            {new Date().toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
-          </p>
-        </div>
+    <LegalLayout
+      kicker="Product"
+      title={productsData.title}
+      description={productsData.description}
+      introLabel="What Biffle offers"
+    >
+      <div className="mb-6 grid grid-cols-3 gap-2 overflow-hidden rounded-[1.5rem]">
+        <img src="/images/creator-portrait-1.jpg" alt="" className="h-36 w-full object-cover sm:h-48" />
+        <img src="/images/phone-home.png" alt="" className="h-36 w-full bg-[#14081f] object-contain sm:h-48" />
+        <img src="/images/creator-portrait-3.jpg" alt="" className="h-36 w-full object-cover sm:h-48" />
       </div>
-    </div>
+      <h2 className="mb-4 font-display text-2xl font-extrabold">
+        {productsData.sections.contentCategories.title}
+      </h2>
+      <div className="grid gap-4 md:grid-cols-2">
+        {productsData.sections.contentCategories.subsections.map((section) => (
+          <Card key={section.title} className="rounded-[1.4rem] border-[#eadcf6]">
+            <CardContent className="p-5">
+              <h3 className="font-display text-lg font-bold">{section.title}</h3>
+              <ul className="mt-3 space-y-2">
+                {section.subsections.map((item) => (
+                  <li key={item} className="text-[15px] leading-relaxed text-[#3d2d52]">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+      <h2 className="mb-3 mt-8 font-display text-2xl font-extrabold">
+        {productsData.sections.whyChoose.title}
+      </h2>
+      <ul className="space-y-2">
+        {productsData.sections.whyChoose.content.map((item) => (
+          <li key={item} className="rounded-2xl border border-[#eadcf6] bg-white px-4 py-3 text-[15px]">
+            {item}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-8 rounded-[1.5rem] bg-[#14081f] p-5 text-white">
+        <h2 className="font-display text-xl font-bold">
+          {productsData.sections.conclusion.title}
+        </h2>
+        <p className="mt-2 text-[15px] leading-relaxed text-white/80">
+          {productsData.sections.conclusion.description}
+        </p>
+        <p className="mt-4 font-semibold text-[#f5d76e]">{productsData.callToAction}</p>
+        <p className="text-[#f4c8f0]">{productsData.downloadPrompt}</p>
+      </div>
+    </LegalLayout>
   );
 };
 

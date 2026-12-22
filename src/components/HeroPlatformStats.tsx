@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Coins, Download, Heart, Shield, Users } from "lucide-react";
 import { CountUp } from "./ui/externalcomponents";
 import {
@@ -8,19 +8,29 @@ import {
   type PlatformStats,
 } from "../services/platformStats";
 
-const numberClassName =
-  "text-base sm:text-2xl lg:text-[1.35rem] xl:text-[1.7rem] font-bold tracking-tight tabular-nums text-white leading-none whitespace-nowrap";
+const COUNT_UP_MS = 1600;
 
-const iconClassName = "h-8 w-8 sm:h-10 sm:w-10";
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+const numberClassName =
+  "font-display text-2xl font-extrabold tracking-tight tabular-nums text-white sm:text-3xl";
+const compactNumberClassName =
+  "font-display text-xl font-extrabold tracking-tight tabular-nums text-white sm:text-2xl";
 
 export default function HeroPlatformStats({
   snapshot,
   settled,
+  compact = false,
 }: {
   snapshot: PlatformStats | null;
   settled: boolean;
+  compact?: boolean;
 }) {
-
   const caption = snapshot
     ? formatAsOfCaption(snapshot.asOf)
     : settled
@@ -28,173 +38,213 @@ export default function HeroPlatformStats({
       : "";
 
   return (
-    <div className="relative min-w-0">
-      <div className="absolute -top-6 -right-6 w-72 h-72 bg-yellow-400/20 rounded-full blur-2xl"></div>
-      <div className="absolute -bottom-6 -left-6 w-64 h-64 bg-pink-400/20 rounded-full blur-2xl"></div>
-
-      <div
-        className="relative bg-white/10 backdrop-blur-md rounded-3xl p-5 sm:p-8 shadow-2xl border border-white/20"
-        aria-busy={!settled}
-      >
-        <div className="text-center mb-6">
-          <h3 className="text-2xl font-bold text-white mb-2">Live Platform Stats</h3>
-          <p className="text-purple-200 text-sm min-h-5">{caption}</p>
+    <div
+      className={`w-full rounded-[1.5rem] border border-white/20 bg-white/10 backdrop-blur-md ${
+        compact ? "p-3 sm:p-4" : "rounded-[1.75rem] p-4 sm:p-5"
+      }`}
+      aria-busy={!settled}
+    >
+      <div className={`flex items-end justify-between gap-3 ${compact ? "mb-3" : "mb-4"}`}>
+        <div>
+          <p className="text-xs uppercase tracking-[0.18em] text-white/70">
+            Live Platform Stats
+          </p>
+          <p className="mt-1 min-h-5 text-sm text-white/75">{caption}</p>
         </div>
-
-        {snapshot ? (
-          <LiveTiles stats={snapshot} />
-        ) : settled ? (
-          <PlaceholderTiles />
-        ) : (
-          <LoadingTiles />
-        )}
       </div>
+      {snapshot ? (
+        <LiveTiles stats={snapshot} compact={compact} />
+      ) : settled ? (
+        <PlaceholderTiles compact={compact} />
+      ) : (
+        <LoadingTiles compact={compact} />
+      )}
     </div>
   );
 }
 
-function LiveTiles({ stats }: { stats: PlatformStats }) {
+function tileGridClass(compact: boolean) {
+  return compact ? "grid grid-cols-2 gap-2 sm:grid-cols-4" : "grid grid-cols-2 gap-3";
+}
+
+function LiveTiles({
+  stats,
+  compact,
+}: {
+  stats: PlatformStats;
+  compact: boolean;
+}) {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-6">
+    <div className={tileGridClass(compact)}>
       <Tile
-        well="bg-gradient-to-br from-yellow-400/20 to-yellow-500/10"
-        icon={<Users className={`${iconClassName} text-yellow-300 mx-auto mb-3`} />}
-        value={formatCompactPlus(stats.creators, "K")}
+        compact={compact}
+        icon={<Users className="size-4 text-[#f5d76e]" />}
+        value={
+          <RunningStat
+            value={stats.creators}
+            format={(next) => formatCompactPlus(next, "K")}
+          />
+        }
         label="Creators onboarded"
-        labelClassName="text-yellow-100"
       />
       <Tile
-        well="bg-gradient-to-br from-pink-400/20 to-pink-500/10"
-        icon={<Heart className={`${iconClassName} text-pink-300 mx-auto mb-3`} />}
-        value={formatCompactPlus(stats.connections)}
+        compact={compact}
+        icon={<Heart className="size-4 text-[#f4c8f0]" />}
+        value={
+          <RunningStat
+            value={stats.connections}
+            format={formatCompactPlus}
+          />
+        }
         label="Connections"
-        labelClassName="text-pink-100"
       />
       <Tile
-        well="bg-gradient-to-br from-green-400/20 to-green-500/10"
-        icon={<Coins className={`${iconClassName} text-green-300 mx-auto mb-3`} />}
-        value={formatCompactRupees(stats.payouts)}
+        compact={compact}
+        icon={<Coins className="size-4 text-[#27cdb1]" />}
+        value={
+          <RunningStat value={stats.payouts} format={formatCompactRupees} />
+        }
         label="Earned by creators"
-        labelClassName="text-green-100"
       />
       <Tile
-        well="bg-gradient-to-br from-blue-400/20 to-blue-500/10"
-        icon={<Download className={`${iconClassName} text-blue-300 mx-auto mb-3`} />}
-        value={formatCompactPlus(stats.users)}
+        compact={compact}
+        icon={<Download className="size-4 text-white" />}
+        value={<RunningStat value={stats.users} format={formatCompactPlus} />}
         label="Downloads"
-        labelClassName="text-blue-100"
       />
     </div>
+  );
+}
+
+function RunningStat({
+  value,
+  format,
+}: {
+  value: number;
+  format: (value: number) => string;
+}) {
+  const [shown, setShown] = useState(() =>
+    prefersReducedMotion() ? value : 0,
+  );
+
+  useEffect(() => {
+    if (prefersReducedMotion()) {
+      setShown(value);
+      return;
+    }
+
+    let cancelled = false;
+    let frame = 0;
+    let timer = 0;
+    const started = performance.now();
+
+    const stopScheduled = () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
+
+    const tick = (now: number) => {
+      if (cancelled) return;
+      stopScheduled();
+      const progress = Math.min(Math.max(now - started, 0) / COUNT_UP_MS, 1);
+      const eased = 1 - (1 - progress) ** 4;
+      setShown(Math.max(0, Math.round(value * eased)));
+      if (progress < 1) {
+        frame = window.requestAnimationFrame(tick);
+        timer = window.setTimeout(() => tick(performance.now()), 48);
+      }
+    };
+
+    setShown(0);
+    tick(started);
+
+    return () => {
+      cancelled = true;
+      stopScheduled();
+    };
+  }, [value]);
+
+  return (
+    <>
+      <span aria-hidden="true">{format(shown)}</span>
+      <span className="sr-only">{format(value)}</span>
+    </>
   );
 }
 
 function Tile({
-  well,
   icon,
   value,
   label,
-  labelClassName,
+  compact,
 }: {
-  well: string;
   icon: ReactNode;
-  value: string;
+  value: ReactNode;
   label: string;
-  labelClassName: string;
+  compact: boolean;
 }) {
   return (
-    <div
-      className={`${well} rounded-2xl px-2 py-5 sm:px-3 sm:py-6 text-center min-w-0 overflow-hidden transform hover:scale-105 transition-transform duration-300`}
-    >
-      {icon}
-      <p className={`${numberClassName} mb-2`}>{value}</p>
-      <p className={`${labelClassName} text-sm leading-snug`}>{label}</p>
+    <div className={`min-w-0 rounded-2xl bg-black/20 ${compact ? "px-2.5 py-3" : "px-3 py-4"}`}>
+      <div className={compact ? "mb-1.5" : "mb-2"}>{icon}</div>
+      <p className={`${compact ? compactNumberClassName : numberClassName} mb-1 truncate`}>
+        {value}
+      </p>
+      <p className="text-xs leading-snug text-white/75">{label}</p>
     </div>
   );
 }
 
-function LoadingTiles() {
+function LoadingTiles({ compact }: { compact: boolean }) {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-6">
-      <LoadingTile
-        well="bg-gradient-to-br from-yellow-400/20 to-yellow-500/10"
-        icon={<Users className={`${iconClassName} text-yellow-300 mx-auto mb-3`} />}
-        label="Creators onboarded"
-        labelClassName="text-yellow-100"
-      />
-      <LoadingTile
-        well="bg-gradient-to-br from-pink-400/20 to-pink-500/10"
-        icon={<Heart className={`${iconClassName} text-pink-300 mx-auto mb-3`} />}
-        label="Connections"
-        labelClassName="text-pink-100"
-      />
-      <LoadingTile
-        well="bg-gradient-to-br from-green-400/20 to-green-500/10"
-        icon={<Coins className={`${iconClassName} text-green-300 mx-auto mb-3`} />}
-        label="Earned by creators"
-        labelClassName="text-green-100"
-      />
-      <LoadingTile
-        well="bg-gradient-to-br from-blue-400/20 to-blue-500/10"
-        icon={<Download className={`${iconClassName} text-blue-300 mx-auto mb-3`} />}
-        label="Downloads"
-        labelClassName="text-blue-100"
-      />
+    <div className={tileGridClass(compact)}>
+      {["Creators onboarded", "Connections", "Earned by creators", "Downloads"].map(
+        (label) => (
+          <div
+            key={label}
+            className={`rounded-2xl bg-black/20 ${compact ? "px-2.5 py-3" : "px-3 py-4"}`}
+          >
+            <div className="mb-2 h-4 w-4 rounded-full bg-white/25" />
+            <div className="mb-2 h-7 w-16 rounded-full bg-white/25 animate-pulse" />
+            <p className="text-xs text-white/75">{label}</p>
+          </div>
+        ),
+      )}
     </div>
   );
 }
 
-function LoadingTile({
-  well,
-  icon,
-  label,
-  labelClassName,
-}: {
-  well: string;
-  icon: ReactNode;
-  label: string;
-  labelClassName: string;
-}) {
+function PlaceholderTiles({ compact }: { compact: boolean }) {
+  const pad = compact ? "px-2.5 py-3" : "px-3 py-4";
+  const number = compact ? compactNumberClassName : numberClassName;
   return (
-    <div className={`${well} rounded-2xl px-2 py-5 sm:px-3 sm:py-6 text-center min-w-0`}>
-      {icon}
-      <div className={`${numberClassName} mb-2 flex items-center justify-center`}>
-        <span className="block h-[0.7em] w-16 rounded-full bg-white/25 animate-pulse" />
-      </div>
-      <p className={`${labelClassName} text-sm`}>{label}</p>
-    </div>
-  );
-}
-
-function PlaceholderTiles() {
-  return (
-    <div className="grid grid-cols-2 gap-6">
-      <div className="bg-gradient-to-br from-yellow-400/20 to-yellow-500/10 rounded-2xl p-6 text-center transform hover:scale-105 transition-transform duration-300">
-        <Users className="h-10 w-10 text-yellow-300 mx-auto mb-3" />
-        <p className="text-3xl font-bold text-white mb-1">
+    <div className={tileGridClass(compact)}>
+      <div className={`rounded-2xl bg-black/20 ${pad}`}>
+        <Users className="mb-2 size-4 text-[#f5d76e]" />
+        <p className={`${number} mb-1`}>
           <CountUp from={0} to={100} duration={2} className="inline" />+
         </p>
-        <p className="text-yellow-100 text-sm">Creators</p>
+        <p className="text-xs text-white/75">Creators</p>
       </div>
-      <div className="bg-gradient-to-br from-pink-400/20 to-pink-500/10 rounded-2xl p-6 text-center transform hover:scale-105 transition-transform duration-300">
-        <Heart className="h-10 w-10 text-pink-300 mx-auto mb-3" />
-        <p className="text-3xl font-bold text-white mb-1">
+      <div className={`rounded-2xl bg-black/20 ${pad}`}>
+        <Heart className="mb-2 size-4 text-[#f4c8f0]" />
+        <p className={`${number} mb-1`}>
           <CountUp from={0} to={10} duration={2} className="inline" />K+
         </p>
-        <p className="text-pink-100 text-sm">Connections</p>
+        <p className="text-xs text-white/75">Connections</p>
       </div>
-      <div className="bg-gradient-to-br from-green-400/20 to-green-500/10 rounded-2xl p-6 text-center transform hover:scale-105 transition-transform duration-300">
-        <Coins className="h-10 w-10 text-green-300 mx-auto mb-3" />
-        <p className="text-3xl font-bold text-white mb-1">
+      <div className={`rounded-2xl bg-black/20 ${pad}`}>
+        <Coins className="mb-2 size-4 text-[#27cdb1]" />
+        <p className={`${number} mb-1`}>
           ₹<CountUp from={0} to={5} duration={2} className="inline" />L+
         </p>
-        <p className="text-green-100 text-sm">Earned</p>
+        <p className="text-xs text-white/75">Earned</p>
       </div>
-      <div className="bg-gradient-to-br from-blue-400/20 to-blue-500/10 rounded-2xl p-6 text-center transform hover:scale-105 transition-transform duration-300">
-        <Shield className="h-10 w-10 text-blue-300 mx-auto mb-3" />
-        <p className="text-3xl font-bold text-white mb-1">
+      <div className={`rounded-2xl bg-black/20 ${pad}`}>
+        <Shield className="mb-2 size-4 text-white" />
+        <p className={`${number} mb-1`}>
           <CountUp from={0} to={100} duration={2} className="inline" />%
         </p>
-        <p className="text-blue-100 text-sm">Secure</p>
+        <p className="text-xs text-white/75">Secure</p>
       </div>
     </div>
   );

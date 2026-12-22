@@ -375,7 +375,9 @@ export default function CreatorRegistrationForm({
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="relative min-h-screen">
+      <div className="absolute inset-0 bg-[url('/images/hero-bg.jpg')] bg-cover bg-center opacity-20" />
+      <div className="relative">
       {/* Header */}
       <div className="bg-white border-b border-gray-200 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -397,7 +399,10 @@ export default function CreatorRegistrationForm({
 
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Welcome Section */}
-        <div className="bg-gradient-to-r from-purple-600 to-violet-600 rounded-3xl p-8 text-white mb-8">
+        <div className="relative mb-8 overflow-hidden rounded-3xl p-8 text-white">
+          <div className="absolute inset-0 bg-[url('/images/hero-stage.jpg')] bg-cover bg-center" />
+          <div className="absolute inset-0 bg-[#2a0f4a]/70" />
+          <div className="relative">
           <h2 className="text-3xl font-bold mb-4">
             Join Our Creator Community
           </h2>
@@ -405,6 +410,7 @@ export default function CreatorRegistrationForm({
             Fill out this form to start your journey as a Biffle creator. We'll
             review your application and get back to you within 24 hours.
           </p>
+          </div>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-8">
@@ -834,6 +840,7 @@ export default function CreatorRegistrationForm({
             </div>
           </div>
         </form>
+      </div>
       </div>
     </div>
   );

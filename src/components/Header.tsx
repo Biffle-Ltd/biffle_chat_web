@@ -1,191 +1,253 @@
-import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import BiffleLogo from './BiffleLogo';
+import { useState } from "react";
+import { Menu } from "lucide-react";
+import BiffleLogo from "./BiffleLogo";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 
 interface HeaderProps {
   currentPage?: string;
   onNavigate?: (page: string) => void;
-  user?: any;
+  user?: { name?: string } | null;
   onLogout?: () => void;
 }
 
-export default function Header({ currentPage = 'home', onNavigate, user, onLogout }: HeaderProps) {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+const NAV = [
+  { id: "home", label: "Home", match: ["/", "home"] },
+  { id: "creators", label: "Creators", match: ["/creators", "creators"] },
+  { id: "safety", label: "Safety", match: ["/safety", "safety"] },
+  { id: "support", label: "Support", match: ["/support", "support"] },
+] as const;
 
-  const handleNavigation = (page: string) => {
+const DARK_HERO_PATHS = new Set(["/", "/creators", "/safety", "/support"]);
+
+export default function Header({
+  currentPage = "home",
+  onNavigate,
+  user,
+  onLogout,
+}: HeaderProps) {
+  const [open, setOpen] = useState(false);
+  const onDarkHero = DARK_HERO_PATHS.has(currentPage);
+
+  const go = (page: string) => {
     onNavigate?.(page);
-    setIsMenuOpen(false);
+    setOpen(false);
   };
 
   return (
-    <header className="bg-white/95 backdrop-blur-sm shadow-sm sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <button
-            type="button"
-            onClick={() => handleNavigation('home')}
-            aria-label="Biffle home"
-            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2"
+    <header
+      className={cn(
+        "sticky top-0 z-50 border-b",
+        onDarkHero
+          ? "border-white/10 bg-[#14081f] text-white"
+          : "border-[#eadcf6] bg-[#fbf4ff] text-[#14081f]"
+      )}
+    >
+      <div className="site-rail flex h-[4.5rem] items-center gap-8">
+        <button
+          type="button"
+          onClick={() => go("home")}
+          aria-label="Biffle home"
+          className="flex shrink-0 items-center gap-2.5 rounded-lg"
+        >
+          <BiffleLogo className="size-8 rounded-[0.7rem]" />
+          <span className="font-display text-[1.15rem] font-extrabold tracking-tight">
+            Biffle
+          </span>
+        </button>
+
+        <nav
+          className="hidden items-center gap-7 md:flex"
+          aria-label="Primary"
+        >
+          {NAV.map((item) => {
+            const active = (item.match as readonly string[]).includes(
+              currentPage
+            );
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => go(item.id)}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "relative py-1 text-[0.95rem] font-medium transition-colors",
+                  onDarkHero
+                    ? active
+                      ? "text-white"
+                      : "text-white/65 hover:text-white"
+                    : active
+                      ? "text-[#14081f]"
+                      : "text-[#6b5a82] hover:text-[#14081f]"
+                )}
+              >
+                {item.label}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute inset-x-0 -bottom-1 h-[2px] rounded-full bg-[#7a2be2] transition-opacity",
+                    active ? "opacity-100" : "opacity-0"
+                  )}
+                />
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="ml-auto hidden items-center gap-5 md:flex">
+          {user ? (
+            <>
+              <button
+                type="button"
+                onClick={() => go("coins")}
+                className={cn(
+                  "text-[0.95rem] font-medium transition-colors",
+                  onDarkHero
+                    ? "text-white/70 hover:text-white"
+                    : "text-[#6b5a82] hover:text-[#14081f]"
+                )}
+              >
+                Buy Coins
+              </button>
+              <span
+                className={cn(
+                  "max-w-[9rem] truncate text-sm",
+                  onDarkHero ? "text-white/60" : "text-[#6b5a82]"
+                )}
+              >
+                Hi, {user.name || "User"}
+              </span>
+              <button
+                type="button"
+                onClick={onLogout}
+                className={cn(
+                  "text-[0.95rem] font-medium transition-colors",
+                  onDarkHero
+                    ? "text-white/70 hover:text-white"
+                    : "text-[#6b5a82] hover:text-[#14081f]"
+                )}
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={() => go("login")}
+              className={cn(
+                "text-[0.95rem] font-medium transition-colors",
+                onDarkHero
+                  ? "text-white/70 hover:text-white"
+                  : "text-[#6b5a82] hover:text-[#14081f]"
+              )}
+            >
+              Login
+            </button>
+          )}
+          <Button
+            className={cn(
+              "h-10 rounded-full px-5 text-sm font-semibold",
+              onDarkHero
+                ? "bg-[#fbf4ff] text-[#14081f] hover:bg-[#f5d76e] hover:text-[#14081f]"
+                : "bg-[#14081f] text-white hover:bg-[#2a0f4a]"
+            )}
+            onClick={() => go("creator-registration")}
           >
-            <BiffleLogo />
-          </button>
+            Become a Creator
+          </Button>
+        </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            <button 
-              onClick={() => handleNavigation('home')}
-              aria-current={currentPage === 'home' || currentPage === '/' ? 'page' : undefined}
-              className={`transition-colors ${currentPage === 'home' || currentPage === '/' ? 'text-purple-600 font-medium' : 'text-gray-600 hover:text-purple-600'}`}
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild>
+            <Button
+              variant="outline"
+              size="icon"
+              className={cn(
+                "ml-auto rounded-full md:hidden",
+                onDarkHero
+                  ? "border-white/20 bg-white/10 text-white hover:bg-white/15 hover:text-white"
+                  : "border-[#eadcf6] bg-white text-[#14081f]"
+              )}
+              aria-label="Open menu"
             >
-              Home
-            </button>
-            <button 
-              onClick={() => handleNavigation('creators')}
-              aria-current={currentPage === 'creators' || currentPage === '/creators' ? 'page' : undefined}
-              className={`transition-colors ${currentPage === 'creators' || currentPage === '/creators' ? 'text-purple-600 font-medium' : 'text-gray-600 hover:text-purple-600'}`}
-            >
-              Creators
-            </button>
-            <button 
-              onClick={() => handleNavigation('safety')}
-              className="text-gray-600 hover:text-purple-600 transition-colors"
-            >
-              Safety & Compliance
-            </button>
-            <button 
-              onClick={() => handleNavigation('support')}
-              className="text-gray-600 hover:text-purple-600 transition-colors"
-            >
-              Support
-            </button>
-          </nav>
-
-          {/* Desktop CTAs */}
-          <div className="hidden md:flex items-center space-x-4">
-            {user ? (
-              <div className="flex items-center space-x-4">
-                <button 
-                  onClick={() => handleNavigation('coins')}
-                  className="text-purple-600 hover:text-purple-700 font-medium transition-colors"
-                >
-                  Buy Coins
-                </button>
-                <div className="flex items-center space-x-2">
-                  <span className="text-gray-700">Hi, {user.name || 'User'}</span>
-                  <button 
-                    onClick={onLogout}
-                    className="text-gray-500 hover:text-gray-700 text-sm"
+              <Menu />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="right" className="bg-[#fbf4ff]">
+            <SheetHeader>
+              <SheetTitle className="font-display text-left">Biffle</SheetTitle>
+              <SheetDescription className="text-left">
+                Chat, call, and earn with creators.
+              </SheetDescription>
+            </SheetHeader>
+            <nav className="mt-6 flex flex-col gap-2" aria-label="Mobile">
+              {NAV.map((item) => {
+                const active = (item.match as readonly string[]).includes(
+                  currentPage
+                );
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => go(item.id)}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "rounded-2xl px-4 py-3 text-left text-base font-medium",
+                      active
+                        ? "bg-[#14081f] text-white"
+                        : "bg-white text-[#14081f]"
+                    )}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+              {user ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => go("coins")}
+                    className="rounded-2xl bg-white px-4 py-3 text-left font-medium text-[#7a2be2]"
+                  >
+                    Buy Coins
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onLogout?.();
+                      setOpen(false);
+                    }}
+                    className="rounded-2xl px-4 py-3 text-left text-[#6b5a82]"
                   >
                     Logout
                   </button>
-                </div>
-              </div>
-            ) : (
-              <div className="flex items-center space-x-4">
-                <button 
-                  onClick={() => handleNavigation('login')}
-                  className="text-purple-600 hover:text-purple-700 font-medium transition-colors"
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => go("login")}
+                  className="rounded-2xl bg-white px-4 py-3 text-left font-medium text-[#7a2be2]"
                 >
                   Login
                 </button>
-                {/* <button 
-                  onClick={() => handleNavigation('login')}
-                  className="text-purple-600 hover:text-purple-700 font-medium transition-colors"
-                >
-                  Buy Coins
-                </button> */}
-              </div>
-            )}
-            <button 
-              onClick={() => handleNavigation('creator-registration')}
-              className="bg-gradient-to-r from-purple-600 to-violet-600 text-white px-6 py-2 rounded-full hover:shadow-lg transform hover:scale-105 transition-all duration-200 font-medium"
-            >
-              Become a Creator
-            </button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button 
-            className="md:hidden"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-gray-100">
-            <nav className="flex flex-col space-y-4">
-              <button 
-                onClick={() => handleNavigation('home')}
-                className="text-left text-gray-600 hover:text-purple-600 transition-colors"
+              )}
+              <Button
+                className="mt-2 h-12 rounded-full bg-[#14081f] hover:bg-[#2a0f4a]"
+                onClick={() => go("creator-registration")}
               >
-                Home
-              </button>
-              <button 
-                onClick={() => handleNavigation('creators')}
-                className="text-left text-gray-600 hover:text-purple-600 transition-colors"
-              >
-                Creators
-              </button>
-              <button 
-                onClick={() => handleNavigation('safety')}
-                className="text-left text-gray-600 hover:text-purple-600 transition-colors"
-              >
-                Safety & Compliance
-              </button>
-              <button 
-                onClick={() => handleNavigation('support')}
-                className="text-left text-gray-600 hover:text-purple-600 transition-colors"
-              >
-                Support
-              </button>
-              <div className="pt-4 border-t border-gray-100 flex flex-col space-y-3">
-                {user ? (
-                  <div className="space-y-3">
-                    <button 
-                      onClick={() => handleNavigation('coins')}
-                      className="text-left text-purple-600 font-medium"
-                    >
-                      Buy Coins
-                    </button>
-                    <div className="flex items-center justify-between">
-                      <span className="text-gray-700">Hi, {user.name || 'User'}</span>
-                      <button 
-                        onClick={onLogout}
-                        className="text-gray-500 hover:text-gray-700 text-sm"
-                      >
-                        Logout
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-3">
-                    <button 
-                      onClick={() => handleNavigation('login')}
-                      className="text-left text-purple-600 font-medium"
-                    >
-                      Login
-                    </button>
-                    <button 
-                      onClick={() => handleNavigation('login')}
-                      className="text-left text-purple-600 font-medium"
-                    >
-                      Buy Coins
-                    </button>
-                  </div>
-                )}
-                <button 
-                  onClick={() => handleNavigation('creator-registration')}
-                  className="bg-gradient-to-r from-purple-600 to-violet-600 text-white px-6 py-2 rounded-full font-medium w-fit"
-                >
-                  Become a Creator
-                </button>
-              </div>
+                Become a Creator
+              </Button>
             </nav>
-          </div>
-        )}
+          </SheetContent>
+        </Sheet>
       </div>
     </header>
   );

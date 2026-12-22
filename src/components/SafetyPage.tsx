@@ -1,313 +1,245 @@
-import React from 'react';
-import { 
-  Shield, 
-  Lock, 
-  Eye, 
-  Users, 
-  AlertTriangle, 
-  CheckCircle, 
-  Phone, 
-  Mail, 
+import {
+  AlertTriangle,
+  CheckCircle,
+  Eye,
   FileText,
   Heart,
+  Lock,
+  Mail,
+  Phone,
+  Shield,
+  Users,
   Zap,
-  Star
-} from 'lucide-react';
-import safetyData from '../constants/safety.json';
-import ChildSafetyNotice from './ChildSafetyNotice';
+} from "lucide-react";
+import safetyData from "../constants/safety.json";
+import ChildSafetyNotice from "./ChildSafetyNotice";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
-const SafetyPage: React.FC = () => {
+const SafetyPage = () => {
   const safetyFeatures = [
     {
       icon: Shield,
       title: "AI-Moderation",
       description: "Advanced AI systems scan content in real-time",
-      color: "from-purple-500 to-violet-500"
     },
     {
       icon: Users,
       title: "24/7 Human Team",
       description: "Dedicated moderators available round the clock",
-      color: "from-pink-500 to-rose-500"
     },
     {
       icon: Lock,
       title: "Secure Verification",
       description: "Multi-factor authentication & identity verification",
-      color: "from-blue-500 to-cyan-500"
     },
     {
       icon: Eye,
       title: "Content Protection",
       description: "Watermarking and digital rights management",
-      color: "from-green-500 to-emerald-500"
-    }
+    },
   ];
 
   const complianceItems = [
-    { title: "Information Technology Act, 2000", status: "compliant" },
-    { title: "Bharatiya Nyaya Sanhita, 2023", status: "compliant" },
-    { title: "Consumer Protection Act, 2019", status: "compliant" },
-    { title: "PCI DSS Compliance", status: "compliant" },
-    { title: "GDPR Data Protection", status: "compliant" }
+    { title: "Information Technology Act, 2000" },
+    { title: "Bharatiya Nyaya Sanhita, 2023" },
+    { title: "Consumer Protection Act, 2019" },
+    { title: "PCI DSS Compliance" },
+    { title: "GDPR Data Protection" },
   ];
 
+  const getSectionIcon = (key: string) => {
+    switch (key) {
+      case "safetyMeasures":
+        return Shield;
+      case "complianceStandards":
+        return FileText;
+      case "reportingSystem":
+        return AlertTriangle;
+      case "userGuidelines":
+        return Users;
+      case "emergencyProcedures":
+        return Zap;
+      case "creatorSafety":
+        return Heart;
+      case "transparency":
+        return Eye;
+      case "contactInformation":
+        return Phone;
+      case "introduction":
+      case "childSafety":
+        return Shield;
+      default:
+        return Shield;
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-purple-600 via-violet-600 to-purple-800">
-        <div className="absolute inset-0 bg-black/10"></div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-6 lg:pt-6 lg:pb-8">
-          <div className="text-center text-white">
-            <div className="flex justify-center mb-4">
-              <div className="bg-white/20 backdrop-blur-sm rounded-full p-4">
-                <Shield className="h-12 w-12 text-white" />
-              </div>
-            </div>
-            <h1 className="text-4xl lg:text-6xl font-bold leading-tight mb-6">
-              Safety & <span className="text-yellow-300">Compliance</span>
-            </h1>
-            <p className="text-xl lg:text-2xl text-purple-100 mb-8 max-w-3xl mx-auto leading-relaxed">
-              Your safety is our top priority. We maintain the highest standards of security and compliance to protect our community.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4 text-sm">
-              <div className="bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-300" />
-                <span>24/7 Monitoring</span>
-              </div>
-              <div className="bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 flex items-center gap-2">
-                <Lock className="h-4 w-4 text-blue-300" />
-                <span>End-to-End Encryption</span>
-              </div>
-              <div className="bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 flex items-center gap-2">
-                <Star className="h-4 w-4 text-yellow-300" />
-                <span>Industry Leading</span>
-              </div>
-            </div>
+    <div className="min-h-screen">
+      <section className="hero-crazy hero-safety">
+        <div className="site-rail relative z-10 py-10 text-center text-white">
+          <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-white/15">
+            <Shield className="size-8" />
+          </div>
+          <h1 className="font-display text-4xl font-extrabold sm:text-6xl">
+            Safety & <span className="text-[#f5d76e]">Compliance</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-3xl text-lg text-white/85">
+            Your safety is our top priority. We maintain the highest standards of
+            security and compliance to protect our community.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-2">
+            {["24/7 Monitoring", "End-to-End Encryption", "Industry Leading"].map(
+              (label) => (
+                <Badge
+                  key={label}
+                  className="rounded-full bg-white/15 px-3 py-1 text-white hover:bg-white/15"
+                >
+                  {label}
+                </Badge>
+              ),
+            )}
           </div>
         </div>
       </section>
 
-      <section className="bg-white pt-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#fbf4ff] py-10">
+        <div className="site-rail">
           <ChildSafetyNotice />
-        </div>
-      </section>
-
-      {/* Safety Features */}
-      <section className="pt-8 pb-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <h2 className="text-4xl font-bold text-gray-800 mb-4">
-              Our Safety Measures
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <div className="mb-8 text-center">
+            <h2 className="font-display text-4xl font-extrabold">Our Safety Measures</h2>
+            <p className="mt-3 text-lg text-[#6b5a82]">
               Multiple layers of protection working together to keep our community safe
             </p>
           </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {safetyFeatures.map((feature) => (
+              <Card key={feature.title} className="rounded-[1.4rem] border-[#eadcf6]">
+                <CardContent className="p-5 text-center">
+                  <span className="mx-auto mb-3 flex size-12 items-center justify-center rounded-2xl bg-[#7a2be2] text-white">
+                    <feature.icon className="size-6" />
+                  </span>
+                  <h3 className="font-display text-lg font-bold">{feature.title}</h3>
+                  <p className="mt-2 text-sm text-[#6b5a82]">{feature.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {safetyFeatures.map((feature, index) => (
-              <div key={index} className="group">
-                <div className="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-                  <div className={`bg-gradient-to-r ${feature.color} p-4 rounded-2xl w-16 h-16 mx-auto mb-6 flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
-                    <feature.icon className="h-8 w-8 text-white" />
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-3 text-center">
-                    {feature.title}
-                  </h3>
-                  <p className="text-gray-600 text-center leading-relaxed">
-                    {feature.description}
-                  </p>
-                </div>
+      <section className="bg-white py-10">
+        <div className="site-rail">
+          <div className="mb-8 text-center">
+            <h2 className="font-display text-4xl font-extrabold">Compliance Standards</h2>
+            <p className="mt-3 text-lg text-[#6b5a82]">
+              We adhere to the highest standards of compliance and regulatory requirements
+            </p>
+          </div>
+          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {complianceItems.map((item) => (
+              <div
+                key={item.title}
+                className="flex items-center gap-3 rounded-2xl bg-[#fbf4ff] px-4 py-3"
+              >
+                <CheckCircle className="size-5 text-[#27cdb1]" />
+                <span className="font-medium">{item.title}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Compliance Standards */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-800 mb-4">
-              Compliance Standards
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              We adhere to the highest standards of compliance and regulatory requirements
-            </p>
-          </div>
-
-          <div className="bg-white rounded-3xl p-8 shadow-lg">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {complianceItems.map((item, index) => (
-                <div key={index} className="flex items-center space-x-3 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors duration-200">
-                  <CheckCircle className="h-6 w-6 text-green-500 flex-shrink-0" />
-                  <span className="text-gray-700 font-medium">{item.title}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Detailed Safety Information */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-800 mb-4">
+      <section className="bg-[#fbf4ff] py-10">
+        <div className="site-rail">
+          <div className="mb-8 text-center">
+            <h2 className="font-display text-4xl font-extrabold">
               Safety Guidelines & Procedures
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="mt-3 text-lg text-[#6b5a82]">
               Comprehensive information about our safety policies and procedures
             </p>
           </div>
-
-          <div className="space-y-8">
+          <div className="space-y-4">
             {Object.entries(safetyData.sections).map(([sectionKey, section]) => {
-              if (sectionKey === 'introduction' || sectionKey === 'contactInformation') return null; // Skip introduction and contact info
-              
-              const getSectionIcon = (key: string) => {
-                switch (key) {
-                  case 'safetyMeasures': return Shield;
-                  case 'complianceStandards': return FileText;
-                  case 'reportingSystem': return AlertTriangle;
-                  case 'userGuidelines': return Users;
-                  case 'emergencyProcedures': return Zap;
-                  case 'creatorSafety': return Heart;
-                  case 'transparency': return Eye;
-                  case 'contactInformation': return Phone;
-                  default: return Shield;
-                }
-              };
-
-              const getSectionColor = (key: string) => {
-                switch (key) {
-                  case 'safetyMeasures': return 'from-purple-500 to-violet-500';
-                  case 'complianceStandards': return 'from-blue-500 to-cyan-500';
-                  case 'reportingSystem': return 'from-red-500 to-pink-500';
-                  case 'userGuidelines': return 'from-green-500 to-emerald-500';
-                  case 'emergencyProcedures': return 'from-orange-500 to-red-500';
-                  case 'creatorSafety': return 'from-pink-500 to-rose-500';
-                  case 'transparency': return 'from-indigo-500 to-purple-500';
-                  case 'contactInformation': return 'from-teal-500 to-blue-500';
-                  default: return 'from-purple-500 to-violet-500';
-                }
-              };
-
+              if (sectionKey === "introduction" || sectionKey === "contactInformation") {
+                return null;
+              }
               const IconComponent = getSectionIcon(sectionKey);
-              const colorClass = getSectionColor(sectionKey);
-              
               return (
-                <div key={sectionKey} className="group">
-                  <div className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100">
-                    {/* Header */}
-                    <div className="flex items-center mb-8 pb-6 border-b border-gray-200">
-                      <div className={`bg-gradient-to-r ${colorClass} p-3 rounded-xl mr-4 group-hover:scale-105 transition-transform duration-300`}>
-                        <IconComponent className="h-6 w-6 text-white" />
-                      </div>
-                      <h3 className="text-2xl font-bold text-gray-800 group-hover:text-purple-600 transition-colors duration-300">
-                        {section.title}
-                      </h3>
+                <Card key={sectionKey} className="rounded-[1.5rem] border-[#eadcf6]">
+                  <CardContent className="p-5 sm:p-7">
+                    <div className="mb-4 flex items-center gap-3">
+                      <span className="rounded-xl bg-[#7a2be2] p-2 text-white">
+                        <IconComponent className="size-5" />
+                      </span>
+                      <h3 className="font-display text-2xl font-bold">{section.title}</h3>
                     </div>
-
-                    {/* Content */}
-                    <div className="space-y-6">
-                      {section.content && (
-                        <div className="mb-8">
-                          {section.content.map((paragraph, index) => (
-                            <p key={index} className="text-gray-600 leading-relaxed text-lg">
-                              {paragraph}
-                            </p>
-                          ))}
-                        </div>
-                      )}
-
-                      {/* Subsections */}
-                      {'subsections' in section && section.subsections && (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                          {section.subsections.map((subsection: any, index: number) => {
-                            if (typeof subsection === 'string') {
-                              return (
-                                <div key={index} className="bg-white border border-gray-200 rounded-xl p-6 hover:border-purple-300 transition-colors duration-200">
-                                  <div className="flex items-start">
-                                    <div className="w-2 h-2 bg-purple-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                                    <p className="text-gray-700 leading-relaxed">{subsection}</p>
-                                  </div>
-                                </div>
-                              );
-                            }
-                            
+                    {section.content?.map((paragraph) => (
+                      <p key={paragraph} className="mb-3 text-[15px] leading-relaxed text-[#3d2d52]">
+                        {paragraph}
+                      </p>
+                    ))}
+                    {"subsections" in section && section.subsections ? (
+                      <div className="mt-4 grid gap-3 md:grid-cols-2">
+                        {section.subsections.map((subsection, index) => {
+                          if (typeof subsection === "string") {
                             return (
-                              <div key={index} className="bg-white border border-gray-200 rounded-xl p-6 hover:border-purple-300 transition-colors duration-200 h-full">
-                                <h4 className="text-lg font-semibold text-gray-800 mb-4 flex items-center">
-                                  <div className="w-2 h-2 bg-purple-500 rounded-full mr-3"></div>
-                                  {subsection.title}
-                                </h4>
-                                {subsection.content && (
-                                  <div className="space-y-3">
-                                    {subsection.content.map((item: string, idx: number) => (
-                                      <div key={idx} className="flex items-start">
-                                        <div className="w-1.5 h-1.5 bg-gray-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                                        <span className="text-gray-600 leading-relaxed text-sm">{item}</span>
-                                      </div>
-                                    ))}
-                                  </div>
-                                )}
+                              <div key={index} className="rounded-2xl bg-[#fbf4ff] p-4 text-sm">
+                                {subsection}
                               </div>
                             );
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
+                          }
+                          return (
+                            <div key={index} className="rounded-2xl bg-[#fbf4ff] p-4">
+                              <h4 className="mb-2 font-semibold">{subsection.title}</h4>
+                              {subsection.content?.map((item) => (
+                                <p key={item} className="text-sm leading-relaxed text-[#6b5a82]">
+                                  {item}
+                                </p>
+                              ))}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ) : null}
+                  </CardContent>
+                </Card>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section className="py-20 bg-gradient-to-br from-purple-600 via-violet-600 to-purple-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="text-white">
-            <h2 className="text-4xl font-bold mb-6">Need Help?</h2>
-            <p className="text-xl text-purple-100 mb-8 max-w-2xl mx-auto">
-              Our safety team is here to help. Contact us anytime for support or to report concerns.
-            </p>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
-                <Mail className="h-8 w-8 text-yellow-300 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold mb-2">General Support</h3>
-                <p className="text-purple-100 text-sm">social@biffle.ai</p>
+      <section className="relative overflow-hidden py-10">
+        <div className="absolute inset-0 bg-[url('/images/safety-hero.jpg')] bg-cover bg-center" />
+        <div className="absolute inset-0 bg-[#2a0f4a]/75" />
+        <div className="site-rail relative text-center text-white">
+          <h2 className="font-display text-4xl font-extrabold">Need Help?</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-lg text-white/80">
+            Our safety team is here to help. Contact us anytime for support or to report concerns.
+          </p>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { icon: Mail, title: "General Support", value: "social@biffle.ai" },
+              { icon: Phone, title: "Emergency", value: "24/7 In-App Reporting" },
+              { icon: FileText, title: "Legal Matters", value: "legal@biffle.ai" },
+              { icon: AlertTriangle, title: "Grievance Officer", value: "grievance@biffle.ai" },
+            ].map((item) => (
+              <div key={item.title} className="rounded-2xl bg-white/10 p-5">
+                <item.icon className="mx-auto mb-3 size-6 text-[#f5d76e]" />
+                <h3 className="font-semibold">{item.title}</h3>
+                <p className="mt-1 text-sm text-white/75">{item.value}</p>
               </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
-                <Phone className="h-8 w-8 text-yellow-300 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold mb-2">Emergency</h3>
-                <p className="text-purple-100 text-sm">24/7 In-App Reporting</p>
-              </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
-                <FileText className="h-8 w-8 text-yellow-300 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold mb-2">Legal Matters</h3>
-                <p className="text-purple-100 text-sm">legal@biffle.ai</p>
-              </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
-                <AlertTriangle className="h-8 w-8 text-yellow-300 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold mb-2">Grievance Officer</h3>
-                <p className="text-purple-100 text-sm">grievance@biffle.ai</p>
-              </div>
-            </div>
-
-            <div className="mt-8 text-sm text-purple-200">
-              Last Updated: {safetyData.lastUpdated}
-            </div>
+            ))}
           </div>
-      </div>
+          <p className="mt-6 text-sm text-white/60">
+            Last Updated: {safetyData.lastUpdated}
+          </p>
+        </div>
       </section>
     </div>
   );
 };
 
-export default SafetyPage; 
+export default SafetyPage;

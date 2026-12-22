@@ -1,173 +1,96 @@
-import React from "react";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, Instagram } from "lucide-react";
 import BiffleLogo from "./BiffleLogo";
 
 interface FooterProps {
   onNavigate?: (page: string) => void;
 }
 
+const LINKS = [
+  {
+    title: "Explore",
+    items: [
+      ["products", "Product And Services"],
+      ["pricing", "Plans & Pricing"],
+      ["creators", "For Creators"],
+      ["home", "For Fans"],
+      ["about", "About Us"],
+    ],
+  },
+  {
+    title: "Support",
+    items: [
+      ["safety", "Safety & Compliance"],
+      ["support", "Contact Us"],
+      ["guidelines", "Community Guidelines"],
+    ],
+  },
+  {
+    title: "Legal",
+    items: [
+      ["terms", "Terms of Use"],
+      ["privacy", "Privacy Policy"],
+      ["refund", "Refund Policy"],
+      ["child-safety", "Child Safety Standards"],
+    ],
+  },
+] as const;
+
 export default function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer className="bg-gray-900 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Brand */}
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#14081f] text-white">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_90%_at_88%_0%,rgba(74,28,122,0.28),transparent_62%)]" />
+      <div className="site-rail relative py-12">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           <div>
             <button
               type="button"
               onClick={() => onNavigate?.("home")}
               aria-label="Biffle home"
-              className="mb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
+              className="mb-4 flex items-center gap-2"
             >
-              <BiffleLogo className="size-12" />
+              <BiffleLogo className="size-12 rounded-2xl" />
+              <span className="font-display text-2xl font-extrabold">Biffle</span>
             </button>
-            <p className="text-gray-400 text-sm leading-relaxed">
+            <p className="text-sm leading-relaxed text-white/70">
               Biffle.ai connects you with verified experts through premium
               short-form content in a safe, compliant, and engaging digital
               environment.
             </p>
+            <a
+              href="https://www.instagram.com/biffle.ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 text-sm text-white/80 hover:text-white"
+            >
+              <Instagram className="size-4" />
+              Instagram
+            </a>
           </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="font-semibold mb-4">Quick Links</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <button
-                  onClick={() => onNavigate?.("products")}
-                  className="text-gray-400 hover:text-white transition-colors"
-                >
-                  Product And Services
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate?.("pricing")}
-                  className="text-gray-400 hover:text-white transition-colors"
-                >
-                  Plans & Pricing
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate?.("creators")}
-                  className="text-gray-400 hover:text-white transition-colors"
-                >
-                  For Creators
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate?.("home")}
-                  className="text-gray-400 hover:text-white transition-colors"
-                >
-                  For Fans
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate?.("about")}
-                  className="text-gray-400 hover:text-white transition-colors"
-                >
-                  About Us
-                </button>
-              </li>
-              {/* <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Pricing</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">FAQ</a></li> */}
-            </ul>
-          </div>
-
-          {/* Support */}
-          <div>
-            <h3 className="font-semibold mb-4">Support</h3>
-            <ul className="space-y-2 text-sm">
-              {/* <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Help Center</a></li> */}
-              <li>
-                <button
-                  onClick={() => onNavigate?.("safety")}
-                  className="text-gray-400 hover:text-white transition-colors"
-                >
-                  Safety & Compliance
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate?.("support")}
-                  className="text-gray-400 hover:text-white transition-colors"
-                >
-                  Contact Us
-                </button>
-              </li>
-              {/* <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Report an Issue</a></li> */}
-              <li>
-                <button
-                  onClick={() => onNavigate?.("guidelines")}
-                  className="text-gray-400 hover:text-white transition-colors"
-                >
-                  Community Guidelines
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Legal & Trust */}
-          <div>
-            <h3 className="font-semibold mb-4">Legal & Trust</h3>
-            <ul className="space-y-2 text-sm mb-4">
-              <li>
-                <button
-                  onClick={() => onNavigate?.("terms")}
-                  className="text-gray-400 hover:text-white transition-colors"
-                >
-                  Terms of Use
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate?.("privacy")}
-                  className="text-gray-400 hover:text-white transition-colors"
-                >
-                  Privacy Policy
-                </button>
-              </li>
-              {/* <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Cookie Policy</a></li> */}
-              <li>
-                <button
-                  onClick={() => onNavigate?.("refund")}
-                  className="text-gray-400 hover:text-white transition-colors"
-                >
-                  Refund Policy
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate?.("child-safety")}
-                  className="text-gray-400 hover:text-white transition-colors"
-                >
-                  Child Safety Standards
-                </button>
-              </li>
-            </ul>
-            <div className="flex flex-col space-y-2">
-              <div className="flex items-center space-x-2">
-                <CheckCircle className="h-4 w-4 text-green-400" />
-                <span className="text-xs text-gray-400">SSL Secured</span>
-              </div>
+          {LINKS.map((group) => (
+            <div key={group.title}>
+              <h3 className="mb-4 font-display text-lg font-bold">{group.title}</h3>
+              <ul className="flex flex-col gap-2 text-sm">
+                {group.items.map(([id, label]) => (
+                  <li key={id}>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate?.(id)}
+                      className="text-white/70 transition-colors hover:text-white"
+                    >
+                      {label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
+          ))}
         </div>
-
-        <div className="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-gray-400 text-sm">
-            © 2024 Biffle. All rights reserved.
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2024 Biffle. All rights reserved.</p>
+          <p className="inline-flex items-center gap-2">
+            <CheckCircle className="size-4 text-[#27cdb1]" />
+            SSL Secured
           </p>
-          {/* <div className="flex items-center space-x-4 mt-4 md:mt-0">
-            <span className="text-xs text-gray-500">Powered by</span>
-            <div className="flex items-center space-x-3">
-              <span className="text-xs text-gray-400 bg-gray-800 px-2 py-1 rounded">Razorpay</span>
-              <span className="text-xs text-gray-400 bg-gray-800 px-2 py-1 rounded">JusPay</span>
-            </div>
-          </div> */}
         </div>
       </div>
     </footer>

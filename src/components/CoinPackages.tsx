@@ -26,9 +26,15 @@ export default function CoinPackages({
   const [walletBalance, setWalletBalance] = useState<number | null>(null);
   const [currentBenefit, setCurrentBenefit] = useState(0);
   const [coinPacks, setCoinPacks] = useState<any[]>([]);
+  const [packsSettled, setPacksSettled] = useState(false);
 
   useEffect(() => {
     const token = user ? user.token : localStorage.getItem("authToken");
+    if (!token) {
+      setPacksSettled(true);
+      return;
+    }
+
     fetch(`${apiUri}/api/v1/creator_center/details/get-coin-pack-details/`, {
       method: "GET",
       headers: {
@@ -39,6 +45,12 @@ export default function CoinPackages({
       .then((res) => res.json())
       .then((data) => {
         if (data.success && Array.isArray(data.data)) setCoinPacks(data.data);
+      })
+      .catch(() => {
+        setCoinPacks([]);
+      })
+      .finally(() => {
+        setPacksSettled(true);
       });
 
     // Fetch wallet balance
@@ -54,8 +66,11 @@ export default function CoinPackages({
         if (data.success && data.data?.user_wallet) {
           setWalletBalance(data.data.user_wallet.balance);
         }
+      })
+      .catch(() => {
+        setWalletBalance(null);
       });
-  }, []);
+  }, [user]);
 
   const benefits = [
     {
@@ -99,7 +114,9 @@ export default function CoinPackages({
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="relative min-h-screen">
+      <div className="absolute inset-0 bg-[url('/images/coins-bg.jpg')] bg-cover bg-center opacity-25" />
+      <div className="relative">
       {/* Header */}
       <div className="bg-white border-b border-gray-200 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -133,7 +150,9 @@ export default function CoinPackages({
                     <p className="text-purple-100 text-sm">
                       Current Coin Balance
                     </p>
-                    <p className="text-2xl font-bold">{walletBalance} coins</p>
+                    <p className="text-2xl font-bold">
+                      {walletBalance !== null ? walletBalance.toLocaleString() : "—"} coins
+                    </p>
                   </div>
                   <Coins className="h-8 w-8 text-purple-200" />
                 </div>
@@ -290,6 +309,19 @@ export default function CoinPackages({
                     )}
                   </div>
                 ))
+              ) : packsSettled ? (
+                <div className="col-span-full rounded-2xl bg-white p-6 text-center shadow-sm">
+                  <p className="mb-4 text-[#3d2d52]">
+                    Log in to see coin packs and buy Biffle coins.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate("login")}
+                    className="rounded-full bg-[#7a2be2] px-6 py-3 font-semibold text-white"
+                  >
+                    Login
+                  </button>
+                </div>
               ) : (
                 <p className="text-center w-full text-gray-500">Loading...</p>
               )}
@@ -318,6 +350,7 @@ export default function CoinPackages({
             )}
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

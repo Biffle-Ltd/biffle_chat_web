@@ -1,20 +1,9 @@
 import React from "react";
 import ChildSafetyNotice from "./ChildSafetyNotice";
+import LegalDocument, { type LegalSection } from "./LegalDocument";
+import LegalLayout from "./LegalLayout";
 
-// Extended data structure for multi-level sections and subsections
-type Subsection = {
-  subtitle?: string;
-  paragraphs?: string[];
-  list?: (string | string[])[];
-};
-
-type Section = {
-  title: string;
-  paragraphs?: string[];
-  subsections?: Subsection[];
-};
-
-const termsSections: Section[] = [
+const termsSections: LegalSection[] = [
   {
     title: "Terms of Use",
     paragraphs: [
@@ -438,76 +427,17 @@ const termsSections: Section[] = [
   },
 ];
 
-// Enhanced renderList to support nested lists
-function renderList(list: (string | string[])[], level = 1) {
-  return (
-    <ul className={`space-y-2 px-4 pb-4 ${level > 1 ? "ml-6" : ""}`}>
-      {list.map((item, idx) => {
-        if (Array.isArray(item)) {
-          return (
-            <li key={idx} className="list-none p-0 m-0">
-              {renderList(item, level + 1)}
-            </li>
-          );
-        }
-        const isPrice = typeof item === "string" && item.match(/INR|Price:/i);
-        return (
-          <li
-            key={idx}
-            className={`text-gray-600 text-lg flex items-start before:content-['•'] before:mr-2 before:text-gray-400 ${
-              isPrice ? "font-medium text-green-700" : ""
-            }`}
-          >
-            <span>{item}</span>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
 const TermsPage: React.FC = () => {
   return (
-    <div className="min-h-screen bg-gray-50 py-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-4xl font-bold text-gray-800 mb-8 text-center">
-          Terms of Use
-        </h1>
-        <ChildSafetyNotice />
-        <div className="bg-white rounded-lg shadow-lg p-6">
-          {termsSections.map((section, idx) => (
-            <div key={idx} className="mb-8">
-              <h2 className="text-lg font-semibold text-gray-900 p-4 bg-gray-100 rounded-lg mb-4 hover:bg-gray-200 transition-colors duration-200">
-                {section.title}
-              </h2>
-              {section.paragraphs &&
-                section.paragraphs.map((p: string, pidx: number) => (
-                  <p key={pidx} className="text-gray-700 text-lg mb-2">
-                    {p}
-                  </p>
-                ))}
-              {section.subsections &&
-                section.subsections.map((sub: Subsection, sidx: number) => (
-                  <div key={sidx} className="mb-6 mt-4">
-                    {sub.subtitle && (
-                      <div className="bg-gray-50 rounded px-4 py-2 font-semibold text-gray-900 mb-3">
-                        {sub.subtitle}
-                      </div>
-                    )}
-                    {Array.isArray(sub.paragraphs) &&
-                      sub.paragraphs.map((sp: string, spidx: number) => (
-                        <p key={spidx} className="text-gray-700 text-lg mb-2">
-                          {sp}
-                        </p>
-                      ))}
-                    {sub.list && renderList(sub.list, 2)}
-                  </div>
-                ))}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+    <LegalLayout
+      kicker="Legal"
+      title="Terms of Use"
+      description="The rules for using Biffle.ai, coins, subscriptions, and creator interactions. Biffle is an 18+ platform."
+      variant="document"
+    >
+      <ChildSafetyNotice />
+      <LegalDocument sections={termsSections} />
+    </LegalLayout>
   );
 };
 

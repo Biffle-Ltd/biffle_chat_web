@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "project": {
+    "name": "vite-react-typescript-starter",
+    "productType": null,
+    "stack": [
+      "react",
+      "shadcn",
+      "tailwind-v3",
+      "vite"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "src/index.css"
+    ],
+    "components": [
+      "src/components/ui"
+    ],
+    "assets": [
+      "public/images",
+      "src/assets"
+    ],
+    "instructions": []
+  },
+  "design": {
+    "colorMode": "light",
+    "colors": {
+      "--background": {
+        "value": "280 100% 98%",
+        "source": "src/index.css"
+      },
+      "--foreground": {
+        "value": "276 59% 8%",
+        "source": "src/index.css"
+      },
+      "--card-foreground": {
+        "value": "276 59% 8%",
+        "source": "src/index.css"
+      },
+      "--popover-foreground": {
+        "value": "276 59% 8%",
+        "source": "src/index.css"
+      },
+      "--primary": {
+        "value": "271 76% 53%",
+        "source": "src/index.css"
+      },
+      "--primary-foreground": {
+        "value": "0 0% 100%",
+        "source": "src/index.css"
+      },
+      "--secondary": {
+        "value": "286 72% 96%",
+        "source": "src/index.css"
+      },
+      "--secondary-foreground": {
+        "value": "276 59% 8%",
+        "source": "src/index.css"
+      },
+      "--muted": {
+        "value": "286 40% 95%",
+        "source": "src/index.css"
+      },
+      "--muted-foreground": {
+        "value": "276 18% 42%",
+        "source": "src/index.css"
+      },
+      "--accent": {
+        "value": "292 84% 61%",
+        "source": "src/index.css"
+      },
+      "--accent-foreground": {
+        "value": "0 0% 100%",
+        "source": "src/index.css"
+      },
+      "--destructive": {
+        "value": "0 84.2% 60.2%",
+        "source": "src/index.css"
+      },
+      "--destructive-foreground": {
+        "value": "0 0% 98%",
+        "source": "src/index.css"
+      },
+      "--border": {
+        "value": "286 42% 90%",
+        "source": "src/index.css"
+      },
+      "--ring": {
+        "value": "271 76% 53%",
+        "source": "src/index.css"
+      },
+      "--chart-1": {
+        "value": "271 76% 53%",
+        "source": "src/index.css"
+      },
+      "--chart-2": {
+        "value": "168 68% 48%",
+        "source": "src/index.css"
+      },
+      "--chart-3": {
+        "value": "48 89% 69%",
+        "source": "src/index.css"
+      },
+      "--chart-4": {
+        "value": "292 84% 61%",
+        "source": "src/index.css"
+      },
+      "--chart-5": {
+        "value": "24 90% 62%",
+        "source": "src/index.css"
+      }
+    },
+    "typography": {},
+    "spacing": {},
+    "radius": {
+      "--radius": {
+        "value": "1.15rem",
+        "source": "src/index.css"
+      }
+    },
+    "shadows": {},
+    "motion": {},
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [
+      "accordion",
+      "badge",
+      "button",
+      "card",
+      "externalcomponents",
+      "input",
+      "label",
+      "separator",
+      "sheet",
+      "tabs",
+      "textarea"
+    ],
+    "preferredPrimitives": [
+      "radix-ui"
+    ],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [
+    {
+      "id": "home-hero-full-viewport",
+      "choice": "Home hero fills the first viewport under the header, with content vertically centered and even rail padding.",
+      "source": "user request 2026-12-22"
+    },
+    {
+      "id": "rail-aligned-header",
+      "choice": "Shared header is a full-width rail bar: ink on dark hero pages, paper on inner pages, with left-grouped links and one creator CTA.",
+      "source": "user request 2026-12-22"
+    },
+    {
+      "id": "mobile-hero-order",
+      "choice": "On phones the home hero shows copy and full-width actions first, then the app preview, then full-width stats.",
+      "source": "user request 2026-12-22"
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "components.installed",
+      "source": "src/components/ui"
+    },
+    {
+      "fact": "design.colorMode:light",
+      "source": "src/index.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "src/index.css"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:shadcn",
+      "source": "components.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v3",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:vite",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-12-22T03:54:08.901Z"
+}

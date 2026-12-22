@@ -1,4 +1,6 @@
-import React from "react";
+import LegalLayout from "./LegalLayout";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 export const PricingPage = () => {
   const pricingData = {
@@ -61,113 +63,72 @@ export const PricingPage = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4">
-      <div className="mt-8 mb-12">
-        <div className="bg-white rounded-lg shadow-lg p-6">
-          {/* Main Title */}
-          <h1 className="text-3xl font-bold text-center text-gray-900 mb-8">
-            {pricingData.title}
-          </h1>
-
-          {/* Main Description */}
-          <p className="text-gray-600 text-lg mb-8 leading-relaxed">
-            {pricingData.description}
-          </p>
-
-          {Object.entries(pricingData.sections).map(([sectionKey, section]) => (
-            <div key={sectionKey} className="mb-8">
-              {/* Section Title */}
-              <h2 className="text-lg font-semibold text-gray-900 p-4 bg-gray-100 rounded-lg mb-4 hover:bg-gray-200 transition-colors duration-200">
-                {section.title}
-              </h2>
-
-              <div className="px-4 pb-4">
-                {/* Section Description */}
-                {section?.description && (
-                  <p className="text-gray-600 text-lg mb-4 leading-relaxed">
-                    {section.description}
-                  </p>
-                )}
-
-                {/* Section Content */}
-                {section?.content && (
-                  <ul className="space-y-2">
-                    {section.content.map((item, index) => (
-                      <li
-                        key={index}
-                        className="text-gray-600 text-lg flex items-start before:content-['•'] before:mr-2 before:text-gray-400"
-                      >
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                {/* Subsections */}
-                {section?.subsections && (
-                  <div className="ml-2">
-                    <ol className="space-y-3 list-decimal list-inside ml-6">
-                      {section.subsections.map((subsection, index) => (
-                        <div key={index} className="mb-4">
-                          {/* Subsection Title */}
-                          <h3 className="text-base font-semibold text-gray-900 p-3 bg-gray-50 rounded-lg mb-3 hover:bg-gray-100 transition-colors duration-200 -ml-6 list-none">
-                            {subsection?.title}
-                          </h3>
-
-                          <div className="pl-2 -ml-6">
-                            {/* Subsection Description */}
-                            {subsection?.description && (
-                              <p className="text-gray-600 text-lg mb-4 leading-relaxed">
-                                {subsection.description}
-                              </p>
-                            )}
-
-                            {/* Subsection Content */}
-                            {subsection?.content && (
-                              <ul className="space-y-2">
-                                {subsection.content.map((contentItem, idx) => (
-                                  <li
-                                    key={idx}
-                                    className="text-gray-600 text-lg flex items-start before:content-['•'] before:mr-2 before:text-gray-400"
-                                  >
-                                    <span
-                                      className={
-                                        contentItem.includes("INR")
-                                          ? "font-medium text-green-700"
-                                          : ""
-                                      }
-                                    >
-                                      {contentItem}
-                                    </span>
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </ol>
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-
-          {/* Special Offer Highlight */}
-          <div className="mb-6 p-4 bg-green-50 rounded-lg border-l-4 border-green-400">
-            <p className="text-green-800 text-lg font-medium text-center">
-              🎉 Start with our Free 7-day Premium Trial!
-            </p>
-          </div>
-
-          {/* Divider and Last Updated */}
-          <hr className="border-gray-200 mt-6 mb-4" />
-          <p className="text-sm text-gray-500 text-center">
-            Last Updated: {pricingData.lastUpdated}
-          </p>
-        </div>
+    <LegalLayout
+      kicker="Pricing"
+      title={pricingData.title}
+      description={pricingData.description}
+      introLabel="Plans and coin packs"
+    >
+      <div className="mb-6 overflow-hidden rounded-[1.5rem]">
+        <img src="/images/coins-bg.jpg" alt="" className="h-40 w-full object-cover sm:h-52" />
       </div>
-    </div>
+      <h2 className="mb-4 font-display text-2xl font-extrabold">
+        {pricingData.sections.tieredPlans.title}
+      </h2>
+      <div className="grid gap-4 md:grid-cols-2">
+        {pricingData.sections.tieredPlans.subsections.map((plan) => (
+          <Card key={plan.title} className="rounded-[1.4rem] border-[#eadcf6]">
+            <CardContent className="p-5">
+              <h3 className="font-display text-lg font-bold">{plan.title}</h3>
+              {"description" in plan && plan.description ? (
+                <p className="mt-2 text-[15px] text-[#3d2d52]">{plan.description}</p>
+              ) : null}
+              <ul className="mt-3 space-y-2">
+                {plan.content.map((item) => (
+                  <li
+                    key={item}
+                    className={`text-[15px] ${
+                      item.includes("INR") ? "font-semibold text-[#1f8f7c]" : "text-[#3d2d52]"
+                    }`}
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+      <h2 className="mb-3 mt-8 font-display text-2xl font-extrabold">
+        {pricingData.sections.coinSystem.title}
+      </h2>
+      <p className="mb-3 text-[15px] text-[#3d2d52]">
+        {pricingData.sections.coinSystem.description}
+      </p>
+      <ul className="mb-4 space-y-2">
+        {pricingData.sections.coinSystem.content.map((item) => (
+          <li key={item} className="rounded-2xl border border-[#eadcf6] bg-white px-4 py-3 text-[15px]">
+            {item}
+          </li>
+        ))}
+      </ul>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {pricingData.sections.coinSystem.subsections[0].content.map((item) => (
+          <div key={item} className="rounded-2xl bg-[#14081f] p-4 text-center text-white">
+            <Badge className="mb-2 rounded-full bg-[#f5d76e] text-[#14081f] hover:bg-[#f5d76e]">
+              Coins
+            </Badge>
+            <p className="text-sm font-semibold">{item}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-6 rounded-[1.4rem] bg-[#e9fbf7] p-4 text-center font-medium text-[#1f8f7c]">
+        🎉 Start with our Free 7-day Premium Trial!
+      </div>
+      <p className="mt-6 text-center text-sm text-[#6b5a82]">
+        Last Updated: {pricingData.lastUpdated}
+      </p>
+    </LegalLayout>
   );
 };
 

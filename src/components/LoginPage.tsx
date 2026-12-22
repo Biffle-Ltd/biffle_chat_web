@@ -166,18 +166,20 @@ export default function LoginPage({ onNavigate, onLogin }: LoginPageProps) {
     }
   };
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-violet-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden p-4">
+      <div className="absolute inset-0 bg-[url('/images/hero-stage-mobile.jpg')] bg-cover bg-center md:bg-[url('/images/hero-stage.jpg')]" />
+      <div className="absolute inset-0 bg-[#2a0f4a]/55" />
+      <div className="relative z-10 w-full max-w-md">
         {/* Back Button */}
         <button 
           onClick={() => step === 'phone' ? onNavigate('home') : setStep(step === 'otp' ? 'phone' : 'otp')}
-          className="flex items-center text-purple-600 hover:text-purple-700 mb-6 transition-colors"
+          className="mb-6 flex items-center text-white hover:text-[#f5d76e] transition-colors"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
           Back
         </button>
 
-        <div className="bg-white rounded-3xl shadow-xl p-8">
+        <div className="rounded-3xl bg-white p-6 shadow-xl sm:p-8">
           {step === 'phone' && (
             <>
               <div className="text-center mb-8">
